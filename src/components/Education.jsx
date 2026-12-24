@@ -39,14 +39,7 @@ const Education = ({ data }) => {
           </p>
         </div>
 
-        <div className="timeline" style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '40px',
-          paddingLeft: '10px', /* Reduced padding to increase card width */
-          borderLeft: '2px solid rgba(124, 58, 237, 0.2)',
-          position: 'relative'
-        }}>
+        <div className="timeline education-timeline">
           {(Array.isArray(items) ? items : educationData).map((item, idx) => (
             <div
               className="timeline-item"
@@ -59,18 +52,7 @@ const Education = ({ data }) => {
               }}
             >
               {/* Timeline Dot Indicator */}
-              <div style={{
-                position: 'absolute',
-                left: '-31px',
-                top: '30px',
-                width: '20px',
-                height: '20px',
-                borderRadius: '50%',
-                background: 'var(--bg-primary)',
-                border: '3px solid #7c3aed',
-                boxShadow: '0 0 10px #7c3aed',
-                zIndex: 2
-              }} />
+              <div className="education-timeline-dot" />
 
               <div className="education-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', position: 'relative', zIndex: 1, flexWrap: 'wrap', gap: '10px' }}>
