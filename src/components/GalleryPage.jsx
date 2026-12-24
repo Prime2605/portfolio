@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
+import { PageBackBar } from './ui/BackButton'
 
 // Gallery events (newest first). Images live in /public/assets/gallery/<folder>/<n>.jpg
 const events = [
@@ -43,11 +42,7 @@ const GalleryPage = () => {
 
   return (
     <div className="section-container" style={{ minHeight: '100vh', paddingTop: '100px', paddingBottom: '80px' }}>
-      <div className="container" style={{ marginBottom: '20px' }}>
-        <InteractiveHoverButton as={Link} to="/" className="glow-text">
-          ← Back to Home
-        </InteractiveHoverButton>
-      </div>
+      <PageBackBar to="/" label="Back to Home" />
       <h2 className="section-title glow-text" data-aos="fade-up">Gallery</h2>
 
       {events.map((event) => (

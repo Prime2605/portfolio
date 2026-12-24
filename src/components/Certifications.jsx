@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { BackButton } from './ui/BackButton'
 import { 
   FaAward, 
   FaTimes,
-  FaArrowLeft,
   FaExpand, 
   FaExternalLinkAlt,
   FaTrophy,
@@ -701,14 +701,24 @@ const Certifications = ({ data, limit }) => {
   });
   const displayedCerts = limit ? filteredCerts.slice(0, limit) : filteredCerts;
 
-  // Lock body scroll when modal is open
+  // Lock body scroll when modal is open + close with Escape key
   useEffect(() => {
-    if (activeCertificate) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
+    if (!activeCertificate) {
+      document.body.style.overflow = ''
+      return
     }
-  }, [activeCertificate]);
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      if (isFullScreenImg) setIsFullScreenImg(false)
+      else setActiveCertificate(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [activeCertificate, isFullScreenImg])
 
   return (
     <section className="section" id="achievements">
@@ -944,11 +954,12 @@ const Certifications = ({ data, limit }) => {
               border: '2px solid rgba(212, 175, 55, 0.8)', // Stronger Gold border
               boxShadow: '0 0 40px rgba(30, 58, 138, 0.8), inset 0 0 20px rgba(212, 175, 55, 0.2)', // Intense Blue & Gold glow
               borderRadius: '20px',
-              padding: '30px',
+              padding: '0 30px 30px',
               maxWidth: '900px',
               width: '100%',
               maxHeight: '90vh',
               overflowY: 'auto',
+              overflowX: 'hidden',
               backdropFilter: 'blur(45px)', // High mirror transparent blur
               color: '#fff',
               position: 'relative',
@@ -956,32 +967,18 @@ const Certifications = ({ data, limit }) => {
             }}
             onClick={(e) => e.stopPropagation()} // Prevent close on inner click
           >
-            {/* Back Button */}
-            <button 
-              onClick={() => setActiveCertificate(null)}
-              style={{
-                position: 'absolute',
-                top: '20px',
-                left: '20px',
-                background: 'rgba(212, 175, 55, 0.15)',
-                border: '1px solid rgba(212, 175, 55, 0.3)',
-                color: '#d4af37',
-                padding: '8px 16px',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                cursor: 'pointer',
-                zIndex: 10,
-                transition: 'all 0.3s'
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(212, 175, 55, 0.3)'; e.currentTarget.style.borderColor = '#d4af37'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(212, 175, 55, 0.15)'; e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.3)'; }}
-            >
-              <FaArrowLeft /> Back
-            </button>
+            {/* Modal top bar (in-flow, sticky — never overlaps content) */}
+            <div className="modal-topbar">
+              <BackButton onClick={() => setActiveCertificate(null)} label="Back" />
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setActiveCertificate(null)}
+                aria-label="Close"
+              >
+                <FaTimes />
+              </button>
+            </div>
 
             {/* Mirror reflection overlay */}
             <div style={{
@@ -1001,7 +998,7 @@ const Certifications = ({ data, limit }) => {
               <div 
                 style={{ 
                   flex: '1', 
-                  minWidth: '300px',
+                  minWidth: 'min(300px, 100%)',
                   borderRadius: '12px', 
                   overflow: 'hidden', 
                   border: '1px solid rgba(212, 175, 55, 0.4)',
@@ -1041,7 +1038,7 @@ const Certifications = ({ data, limit }) => {
               </div>
 
               {/* Details side */}
-              <div style={{ flex: '1', minWidth: '300px', display: 'flex', flexDirection: 'column', justifyContent: 'center', zIndex: 2 }}>
+              <div style={{ flex: '1', minWidth: 'min(300px, 100%)', display: 'flex', flexDirection: 'column', justifyContent: 'center', zIndex: 2 }}>
                 <div style={{ marginBottom: '20px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                      <span style={{ fontSize: '2.5rem', color: 'var(--accent-secondary)', filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.4))', marginBottom: '10px', display: 'inline-flex', alignItems: 'center' }}>{getCertIcon(activeCertificate.emoji)}</span>

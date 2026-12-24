@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { BackButton } from './ui/BackButton'
 import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
 import { 
   FaAward, 
@@ -13,8 +14,7 @@ import {
   FaGlobe, 
   FaLaptopCode, 
   FaMicrochip, 
-  FaPlug,
-  FaArrowLeft
+  FaPlug
 } from 'react-icons/fa'
 import { SiGoogle } from 'react-icons/si'
 import { certificationsData } from './Certifications'
@@ -53,14 +53,24 @@ const Experience = ({ data, limit }) => {
 
   const displayedExps = limit ? filteredExps.slice(0, limit) : filteredExps
 
-  // Lock body scroll when modal is open
+  // Lock body scroll when modal is open + close with Escape key
   useEffect(() => {
-    if (activeCertificate) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'auto'
+    if (!activeCertificate) {
+      document.body.style.overflow = ''
+      return
     }
-  }, [activeCertificate])
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      if (isFullScreenImg) setIsFullScreenImg(false)
+      else setActiveCertificate(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [activeCertificate, isFullScreenImg])
 
   return (
     <section className="section" id="experience">
@@ -340,11 +350,12 @@ const Experience = ({ data, limit }) => {
               border: '2px solid rgba(212, 175, 55, 0.8)',
               boxShadow: '0 0 40px rgba(30, 58, 138, 0.8), inset 0 0 20px rgba(212, 175, 55, 0.2)',
               borderRadius: '20px',
-              padding: '30px',
+              padding: '0 30px 30px',
               maxWidth: '900px',
               width: '100%',
               maxHeight: '90vh',
               overflowY: 'auto',
+              overflowX: 'hidden',
               backdropFilter: 'blur(45px)',
               color: '#fff',
               position: 'relative',
@@ -352,32 +363,18 @@ const Experience = ({ data, limit }) => {
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Back Button */}
-            <button 
-              onClick={() => setActiveCertificate(null)}
-              style={{
-                position: 'absolute',
-                top: '20px',
-                left: '20px',
-                background: 'rgba(212, 175, 55, 0.15)',
-                border: '1px solid rgba(212, 175, 55, 0.3)',
-                color: '#d4af37',
-                padding: '8px 16px',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '0.9rem',
-                fontWeight: '600',
-                cursor: 'pointer',
-                zIndex: 10,
-                transition: 'all 0.3s'
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(212, 175, 55, 0.3)'; e.currentTarget.style.borderColor = '#d4af37'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(212, 175, 55, 0.15)'; e.currentTarget.style.borderColor = 'rgba(212, 175, 55, 0.3)'; }}
-            >
-              <FaArrowLeft /> Back
-            </button>
+            {/* Modal top bar (in-flow, sticky — never overlaps content) */}
+            <div className="modal-topbar">
+              <BackButton onClick={() => setActiveCertificate(null)} label="Back" />
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setActiveCertificate(null)}
+                aria-label="Close"
+              >
+                <FaTimes />
+              </button>
+            </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '30px' }}>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
