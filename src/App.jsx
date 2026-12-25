@@ -99,7 +99,7 @@ function AppContent() {
       <LoadingScreen loading={loading} />
       
       <div className="app-background" />
-      {location.pathname !== '/gallery' && <ScrollCanvas />}
+      {!location.pathname.startsWith('/gallery') && <ScrollCanvas />}
       <div className="orb orb-1" />
       <div className="orb orb-2" />
       <div className="orb orb-3" />
@@ -144,6 +144,7 @@ function AppContent() {
           </main>
         } />
         <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/gallery/:eventId" element={<GalleryPage />} />
         <Route path="/projects" element={<ProjectsPage data={portfolioData?.projects} />} />
         <Route path="/certifications" element={<CertificationsPage data={portfolioData?.certifications} />} />
         <Route path="/experience" element={<ExperiencePage data={portfolioData?.certifications} />} />

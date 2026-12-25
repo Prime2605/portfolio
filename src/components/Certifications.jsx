@@ -473,6 +473,21 @@ const baseCertificationsData = [
     tags: ['VLSI', 'Semiconductors', 'Hardware'],
     description: 'Participated in the Two-Day Workshop on VLSI Design and Semiconductor Industry organized by ChipXpert Technologies Private Limited. Certificate ID: CXVLSI-MAY26-1668. Signed by Kairamkonda Shivakrishna (Managing Director).'
   },
+  {
+    id: 'workshop-maven-silicon',
+    imageExt: 'jpg',
+    category: 'Workshops',
+    subCategory: 'VLSI',
+    title: 'Certificate of Participation',
+    event: 'Building a Large-Scale Career in the AI-Powered Semiconductor Industry',
+    issuer: 'Maven Silicon',
+    subIssuer: 'Offline Workshop • Chennai',
+    date: 'Jul 25, 2026',
+    color: '#10b981',
+    emoji: '🖲️',
+    tags: ['VLSI', 'Semiconductors', 'SoC', 'AI'],
+    description: 'Participated in the Free Offline Workshop on "Building a Large-Scale Career in the AI-Powered Semiconductor Industry" organised by Maven Silicon Softech Pvt. Ltd. at Adyar, Chennai on July 25, 2026. Signed by Sivakumar PR (Founder & CEO, Maven Silicon).'
+  },
   
   // Internships
   { 
