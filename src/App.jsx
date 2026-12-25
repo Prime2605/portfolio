@@ -125,9 +125,12 @@ function AppContent() {
                     My comprehensive professional resume and curriculum vitae
                   </p>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '30px' }} data-aos="fade-up">
-                  <InteractiveHoverButton as="a" href="/Resume.pdf" target="_blank" rel="noopener noreferrer" style={{ padding: '16px 40px', fontSize: '1.2rem' }}>
-                    View & Download Resume
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginTop: '30px' }} data-aos="fade-up">
+                  <InteractiveHoverButton as="a" href="/Prime%20R%20S%20cv.pdf" target="_blank" rel="noopener noreferrer" style={{ padding: '16px 36px', fontSize: '1.1rem' }}>
+                    View Resume
+                  </InteractiveHoverButton>
+                  <InteractiveHoverButton as="a" href="/Prime%20R%20S%20cv.pdf" download="Prime R S cv.pdf" style={{ padding: '16px 36px', fontSize: '1.1rem' }}>
+                    Download CV
                   </InteractiveHoverButton>
                 </div>
               </div>
