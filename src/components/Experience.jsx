@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { BackButton } from './ui/BackButton'
+import { ShareButton } from './ui/ShareButton'
 import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
 import { 
   FaAward, 
@@ -41,6 +42,19 @@ const Experience = ({ data, limit }) => {
   const [activeSubTab, setActiveSubTab] = useState('Software') // Default workshops subcategory to Software
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [isFullScreenImg, setIsFullScreenImg] = useState(false)
+
+  useEffect(() => {
+    const certId = new URLSearchParams(window.location.search).get('cert')
+    if (!certId) return
+    const found = experienceData.find((c) => c.id === certId)
+    if (found) {
+      setActiveTab(found.category)
+      if (found.category === 'Workshops' && found.subCategory) {
+        setActiveSubTab(found.subCategory)
+      }
+      setActiveCertificate(found)
+    }
+  }, [allData])
 
   const tabs = ['Internships', 'Workshops']
   const filteredExps = experienceData.filter(cert => {
@@ -230,19 +244,26 @@ const Experience = ({ data, limit }) => {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px', position: 'relative', zIndex: 1 }}>
                 <span style={{ fontSize: '2.5rem', color: 'var(--accent-secondary)', filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.4))', display: 'inline-flex', alignItems: 'center' }}>{getExperienceIcon(cert.emoji)}</span>
-                <span style={{ 
-                  fontSize: '0.8rem', 
-                  fontWeight: '800', 
-                  color: '#fff', 
-                  background: 'rgba(212, 175, 55, 0.2)', 
-                  padding: '6px 14px', 
-                  borderRadius: '50px',
-                  border: '1px solid rgba(212, 175, 55, 0.5)',
-                  letterSpacing: '1px',
-                  textShadow: '0 0 10px rgba(212, 175, 55, 0.5)'
-                }}>
-                  {cert.date}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ 
+                    fontSize: '0.8rem', 
+                    fontWeight: '800', 
+                    color: '#fff', 
+                    background: 'rgba(212, 175, 55, 0.2)', 
+                    padding: '6px 14px', 
+                    borderRadius: '50px',
+                    border: '1px solid rgba(212, 175, 55, 0.5)',
+                    letterSpacing: '1px',
+                    textShadow: '0 0 10px rgba(212, 175, 55, 0.5)'
+                  }}>
+                    {cert.date}
+                  </span>
+                  <ShareButton
+                    title={cert.event}
+                    text={`${cert.title} — ${cert.issuer} (${cert.date})`}
+                    url={`/experience?cert=${encodeURIComponent(cert.id)}`}
+                  />
+                </div>
               </div>
 
               <h3 style={{ 
@@ -366,14 +387,23 @@ const Experience = ({ data, limit }) => {
             {/* Modal top bar (in-flow, sticky — never overlaps content) */}
             <div className="modal-topbar">
               <BackButton onClick={() => setActiveCertificate(null)} label="Back" />
-              <button
-                type="button"
-                className="modal-close-btn"
-                onClick={() => setActiveCertificate(null)}
-                aria-label="Close"
-              >
-                <FaTimes />
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <ShareButton
+                  variant="pill"
+                  label="Share"
+                  title={activeCertificate.event}
+                  text={`${activeCertificate.title} — ${activeCertificate.issuer} (${activeCertificate.date})`}
+                  url={`/experience?cert=${encodeURIComponent(activeCertificate.id)}`}
+                />
+                <button
+                  type="button"
+                  className="modal-close-btn"
+                  onClick={() => setActiveCertificate(null)}
+                  aria-label="Close"
+                >
+                  <FaTimes />
+                </button>
+              </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '30px' }}>

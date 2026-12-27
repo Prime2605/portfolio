@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
+import { ShareButton } from './ui/ShareButton'
 import { 
   FaGithub, 
   FaExternalLinkAlt, 
@@ -157,6 +158,11 @@ const Projects = ({ data, limit }) => {
                       <FaExternalLinkAlt />
                     </a>
                   )}
+                  <ShareButton
+                    title={project.title || project.name}
+                    text={project.description}
+                    url={project.live || project.github || '/projects'}
+                  />
                 </div>
               </div>
 

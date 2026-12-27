@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { PageBackBar } from './ui/BackButton'
+import { ShareButton } from './ui/ShareButton'
 
 // Gallery events. Each event has its own tab & dedicated route (/gallery/:eventId).
 const events = [
@@ -87,6 +88,16 @@ const GalleryPage = () => {
 
       {/* Active Event Page Content */}
       <div key={activeEvent.id} className="gallery-branch neumorphic-card" data-aos="fade-up" data-aos-delay="100">
+        <div className="gallery-branch-actions">
+          <ShareButton
+            variant="pill"
+            label="Share Event"
+            title={`${activeEvent.title} — ${activeEvent.tabLabel}`}
+            text={activeEvent.subtitle}
+            url={`/gallery/${activeEvent.id}`}
+          />
+        </div>
+
         <h3 className="glow-text branch-title">{activeEvent.title}</h3>
         <p className="branch-subtitle">{activeEvent.subtitle}</p>
 
@@ -104,6 +115,13 @@ const GalleryPage = () => {
                 alt={`${activeEvent.alt} photo ${num}`}
                 loading="lazy"
               />
+              <div className="gallery-item-share">
+                <ShareButton
+                  title={`${activeEvent.title} — Photo ${num}`}
+                  text={activeEvent.subtitle}
+                  url={`/assets/gallery/${activeEvent.folder}/${num}.jpg`}
+                />
+              </div>
             </div>
           ))}
         </div>
