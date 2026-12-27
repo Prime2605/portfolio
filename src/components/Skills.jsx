@@ -52,22 +52,8 @@ const Skills = ({ data }) => {
               { name: 'Express.js', icon: <FaDatabase /> },
               { name: 'Three.js', icon: <FaCode /> },
             ].map((skill, idx) => (
-              <div key={idx} className="velocity-skill-badge" style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '12px',
-                padding: '16px 24px',
-                background: 'var(--bg-glass)',
-                border: '1px solid var(--border-highlight)',
-                borderRadius: '16px',
-                margin: '0 12px',
-                color: 'var(--text-primary)',
-                fontWeight: '600',
-                fontSize: '1.1rem',
-                backdropFilter: 'blur(10px)',
-                boxShadow: 'var(--shadow-card)'
-              }}>
-                <span style={{ color: '#7c3aed', fontSize: '1.5rem' }}>{skill.icon}</span>
+              <div key={idx} className="velocity-skill-badge">
+                <span className="velocity-skill-icon">{skill.icon}</span>
                 {skill.name}
               </div>
             ))}
@@ -84,22 +70,8 @@ const Skills = ({ data }) => {
               { name: 'Git & GitHub', icon: <FaGithub /> },
               { name: 'VS Code', icon: <FaTools /> },
             ].map((skill, idx) => (
-              <div key={idx} className="velocity-skill-badge" style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '12px',
-                padding: '16px 24px',
-                background: 'var(--bg-glass)',
-                border: '1px solid var(--border-highlight-blue)',
-                borderRadius: '16px',
-                margin: '0 12px',
-                color: 'var(--text-primary)',
-                fontWeight: '600',
-                fontSize: '1.1rem',
-                backdropFilter: 'blur(10px)',
-                boxShadow: 'var(--shadow-card)'
-              }}>
-                <span style={{ color: '#06b6d4', fontSize: '1.5rem' }}>{skill.icon}</span>
+              <div key={idx} className="velocity-skill-badge velocity-skill-badge-dark">
+                <span className="velocity-skill-icon">{skill.icon}</span>
                 {skill.name}
               </div>
             ))}

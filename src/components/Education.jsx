@@ -56,30 +56,11 @@ const Education = ({ data }) => {
 
               <div className="education-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', position: 'relative', zIndex: 1, flexWrap: 'wrap', gap: '10px' }}>
-                  <span style={{ 
-                    fontSize: '0.85rem', 
-                    fontWeight: '700', 
-                    color: 'var(--text-primary)', 
-                    background: 'var(--bg-highlight)', 
-                    padding: '6px 14px', 
-                    borderRadius: '50px',
-                    border: '1px solid var(--border-highlight)',
-                    letterSpacing: '1px'
-                  }}>
+                  <span className="neo-pill-light">
                     {item.date || item.duration}
                   </span>
                   
-                  <span style={{ 
-                    display: 'inline-flex', 
-                    alignItems: 'center', 
-                    background: 'var(--bg-highlight-green)', 
-                    color: 'var(--accent-emerald)', 
-                    padding: '6px 14px', 
-                    borderRadius: '50px',
-                    border: '1px solid var(--border-highlight-green)',
-                    fontWeight: '700',
-                    fontSize: '0.85rem'
-                  }}>
+                  <span className="neo-pill-dark">
                     {item.grade}
                   </span>
                 </div>

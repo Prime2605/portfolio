@@ -130,16 +130,15 @@ const Projects = ({ data, limit }) => {
             >
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', position: 'relative', zIndex: 1 }}>
-                <span style={{ fontSize: '2.5rem', color: 'var(--accent-secondary)', filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.4))' }}>{getProjectIcon(project.emoji)}</span>
-                <div style={{ display: 'flex', gap: '10px' }}>
+                <span className="card-lead-icon">{getProjectIcon(project.emoji)}</span>
+                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                   {project.github && (
                     <a 
                       href={project.github} 
                       target="_blank" 
                       rel="noopener noreferrer" 
-                      style={{ color: 'var(--text-primary)', fontSize: '1.4rem', transition: 'all 0.3s', textShadow: '0 0 10px var(--border-highlight)' }}
-                      onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-primary)'}
-                      onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
+                      className="project-action-icon"
+                      aria-label={`${project.title || project.name} GitHub`}
                       onClick={e => e.stopPropagation()}
                     >
                       <FaGithub />
@@ -150,9 +149,8 @@ const Projects = ({ data, limit }) => {
                       href={project.live} 
                       target="_blank" 
                       rel="noopener noreferrer" 
-                      style={{ color: 'var(--text-primary)', fontSize: '1.4rem', transition: 'all 0.3s', textShadow: '0 0 10px var(--border-highlight-blue)' }}
-                      onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-secondary)'}
-                      onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
+                      className="project-action-icon"
+                      aria-label={`${project.title || project.name} Live Demo`}
                       onClick={e => e.stopPropagation()}
                     >
                       <FaExternalLinkAlt />
@@ -167,14 +165,13 @@ const Projects = ({ data, limit }) => {
               </div>
 
               <h3 style={{ 
-                fontSize: '1.6rem', 
-                fontWeight: '900', 
+                fontSize: '1.5rem', 
+                fontWeight: '800', 
                 color: 'var(--text-primary)', 
                 marginBottom: '12px',
                 lineHeight: '1.3',
                 position: 'relative',
-                zIndex: 1,
-                textShadow: '0 0 15px rgba(255, 255, 255, 0.2)'
+                zIndex: 1
               }}>
                 {project.title || project.name}
               </h3>

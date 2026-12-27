@@ -758,50 +758,24 @@ const Certifications = ({ data, limit }) => {
         </div>
 
         {/* 1. Category Buttons */}
-        <div className="cert-filters" data-aos="fade-up" style={{ display: 'flex', justifyContent: 'center', gap: '15px', marginBottom: '30px', flexWrap: 'wrap' }}>
+        <div className="cert-filters" data-aos="fade-up" style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '32px', flexWrap: 'wrap' }}>
           {tabs.map(tab => (
             <button
               key={tab}
-              onClick={() => { setActiveTab(tab); setActiveSubTab('Software'); }}
-              style={{
-                background: activeTab === tab ? 'var(--bg-highlight)' : 'var(--bg-glass)',
-                color: activeTab === tab ? 'var(--text-primary)' : 'var(--text-secondary)',
-                border: '1px solid',
-                borderColor: activeTab === tab ? 'var(--accent-primary)' : 'var(--border-glass)',
-                padding: '10px 24px',
-                borderRadius: '8px',
-                fontSize: '0.95rem',
-                fontWeight: '700',
-                textTransform: 'uppercase',
-                letterSpacing: '1px',
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                boxShadow: activeTab === tab ? '0 0 15px rgba(30, 58, 138, 0.6), 0 0 10px rgba(212, 175, 55, 0.4)' : 'none',
-                backdropFilter: 'blur(10px)'
-              }}
-              onMouseEnter={(e) => {
-                if (activeTab !== tab) {
-                  e.target.style.background = 'var(--bg-highlight)';
-                  e.target.style.borderColor = 'var(--border-highlight)';
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (activeTab !== tab) {
-                  e.target.style.background = 'var(--bg-glass)';
-                  e.target.style.borderColor = 'var(--border-glass)';
-                }
-              }}
+              type="button"
+              onClick={() => setActiveTab(tab)}
+              className={`neo-tab-btn ${activeTab === tab ? 'active' : ''}`}
             >
               {tab}
             </button>
           ))}
         </div>
 
-        {/* 2. Grid of Certificate Cards for the active category */}        {/* 2. Grid of Certificate Cards for the active category */}
+        {/* 2. Grid of Certificate Cards */}
         <div className="cert-grid" data-aos="fade-up" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-          gap: '25px',
+          gap: '26px',
           marginBottom: '50px',
           width: '100%'
         }}>
@@ -809,69 +783,12 @@ const Certifications = ({ data, limit }) => {
             <div
               key={cert.id}
               onClick={() => setActiveCertificate(cert)}
-              className="cert-card"
-              style={{
-                background: 'var(--bg-card)',
-                backdropFilter: 'blur(50px)',
-                border: '1px solid var(--border-glass)',
-                borderRadius: '24px',
-                padding: '30px',
-                cursor: 'pointer',
-                transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                display: 'flex',
-                flexDirection: 'column',
-                position: 'relative',
-                overflow: 'hidden',
-                height: '100%',
-                boxShadow: '0 15px 40px rgba(0, 0, 0, 0.8)',
-                zIndex: 1
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-10px) scale(1.02)';
-                e.currentTarget.style.border = '1px solid rgba(212, 175, 55, 0.8)';
-                e.currentTarget.style.boxShadow = '0 25px 50px rgba(30, 58, 138, 0.5), 0 0 25px rgba(212, 175, 55, 0.3)';
-                const reflection = e.currentTarget.querySelector('.mirror-reflection');
-                if (reflection) reflection.style.transform = 'translateX(100%)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.border = '1px solid rgba(212, 175, 55, 0.4)';
-                e.currentTarget.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.8)';
-                const reflection = e.currentTarget.querySelector('.mirror-reflection');
-                if (reflection) reflection.style.transform = 'translateX(-100%)';
-              }}
+              className="cert-card neo-card-interactive"
             >
-              {/* Mirror Reflection Effect Layer */}
-              <div 
-                className="mirror-reflection"
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                  background: 'linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.15), transparent)',
-                  transform: 'translateX(-100%)',
-                  transition: 'transform 0.6s ease-in-out',
-                  pointerEvents: 'none',
-                  zIndex: 0
-                }}
-              />
-
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px', position: 'relative', zIndex: 1 }}>
-                <span style={{ fontSize: '2.5rem', color: 'var(--accent-secondary)', filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.4))', display: 'inline-flex', alignItems: 'center' }}>{getCertIcon(cert.emoji)}</span>
+                <span className="card-lead-icon">{getCertIcon(cert.emoji)}</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ 
-                    fontSize: '0.8rem', 
-                    fontWeight: '800', 
-                    color: '#fff', 
-                    background: 'rgba(212, 175, 55, 0.2)', 
-                    padding: '6px 14px', 
-                    borderRadius: '50px',
-                    border: '1px solid rgba(212, 175, 55, 0.5)',
-                    letterSpacing: '1px',
-                    textShadow: '0 0 10px rgba(212, 175, 55, 0.5)'
-                  }}>
+                  <span className="neo-pill-light">
                     {cert.date}
                   </span>
                   <ShareButton
@@ -882,40 +799,24 @@ const Certifications = ({ data, limit }) => {
                 </div>
               </div>
 
-              <h3 style={{ 
-                fontSize: '1.4rem', 
-                fontWeight: '900', 
-                color: '#fff', 
-                marginBottom: '10px',
-                lineHeight: '1.3',
-                position: 'relative',
-                zIndex: 1,
-                textShadow: '0 0 15px rgba(255, 255, 255, 0.2)'
-              }}>
+              <h3 className="neo-card-title">
                 {cert.event}
               </h3>
 
-              <div style={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: '10px', 
-                marginBottom: '20px',
-                position: 'relative',
-                zIndex: 1
-              }}>
-                <div style={{ width: '14px', height: '14px', background: cert.color, borderRadius: '50%', boxShadow: `0 0 10px ${cert.color}` }} />
-                <span style={{ fontSize: '1rem', color: '#f1f5f9', fontWeight: '700' }}>{cert.issuer}</span>
+              <div className="neo-issuer-row">
+                <span className="neo-dot-indicator" />
+                <span className="neo-issuer-name">{cert.issuer}</span>
               </div>
 
-              <p style={{ 
-                fontSize: '1rem', 
-                color: '#cbd5e1', 
+              <p style={{
+                fontSize: '0.98rem',
+                color: 'var(--text-secondary)',
                 lineHeight: '1.7',
                 display: '-webkit-box',
                 WebkitLineClamp: limit ? 2 : 'none',
                 WebkitBoxOrient: 'vertical',
                 overflow: 'hidden',
-                marginBottom: '24px',
+                marginBottom: '22px',
                 position: 'relative',
                 zIndex: 1,
                 fontWeight: '500'
@@ -923,31 +824,23 @@ const Certifications = ({ data, limit }) => {
                 {cert.description}
               </p>
 
-              <div style={{ 
-                marginTop: 'auto', 
-                display: 'flex', 
-                gap: '10px', 
+              <div style={{
+                marginTop: 'auto',
+                display: 'flex',
+                gap: '8px',
                 flexWrap: 'wrap',
                 position: 'relative',
-                zIndex: 1 
+                zIndex: 1
               }}>
                 {(cert.tags || []).slice(0, 2).map((tag, tIdx) => (
-                  <span key={tIdx} style={{ 
-                    fontSize: '0.75rem', 
-                    background: 'rgba(30, 58, 138, 0.3)', 
-                    color: '#93c5fd', 
-                    padding: '4px 12px', 
-                    borderRadius: '6px',
-                    border: '1px solid rgba(147, 197, 253, 0.3)',
-                    fontWeight: '700'
-                  }}>
+                  <span key={tIdx} className="neo-tag">
                     #{tag}
                   </span>
                 ))}
               </div>
             </div>
           )) : (
-            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', color: '#94a3b8' }}>
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px', color: 'var(--text-tertiary)' }}>
               No certificates in this category.
             </div>
           )}
@@ -955,52 +848,23 @@ const Certifications = ({ data, limit }) => {
 
         <div className="section-footer" style={{ textAlign: 'center', marginTop: '30px' }} data-aos="fade-up">
           {limit && filteredCerts.length > limit && (
-            <InteractiveHoverButton as={Link} to="/certifications" className="glow-text">
+            <InteractiveHoverButton as={Link} to="/certifications">
               See All Certifications
             </InteractiveHoverButton>
           )}
         </div>
       </div>
 
-      {/* 3. Floating Window / Mirror Transparent Blue-Gold-Black Styled Box */}
+      {/* 3. Detail Modal */}
       {activeCertificate && (
-        <div style={{
-          position: 'fixed',
-          top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0, 0, 0, 0.7)',
-          backdropFilter: 'blur(12px)',
-          zIndex: 99999,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '20px',
-          animation: 'fadeIn 0.3s ease'
-        }}
-        onClick={() => setActiveCertificate(null)} // Click outside to close
+        <div
+          className="neo-modal-backdrop"
+          onClick={() => setActiveCertificate(null)}
         >
-          <div 
-            className="cert-detailed-view" 
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              background: 'linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%)',
-              border: '2px solid rgba(212, 175, 55, 0.8)', // Stronger Gold border
-              boxShadow: '0 0 40px rgba(30, 58, 138, 0.8), inset 0 0 20px rgba(212, 175, 55, 0.2)', // Intense Blue & Gold glow
-              borderRadius: '20px',
-              padding: '0 30px 30px',
-              maxWidth: '900px',
-              width: '100%',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              overflowX: 'hidden',
-              backdropFilter: 'blur(45px)', // High mirror transparent blur
-              color: '#fff',
-              position: 'relative',
-              animation: 'slideUp 0.4s ease'
-            }}
-            onClick={(e) => e.stopPropagation()} // Prevent close on inner click
+          <div
+            className="cert-detailed-view neo-modal-surface"
+            onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal top bar (in-flow, sticky — never overlaps content) */}
             <div className="modal-topbar">
               <BackButton onClick={() => setActiveCertificate(null)} label="Back" />
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -1022,58 +886,23 @@ const Certifications = ({ data, limit }) => {
               </div>
             </div>
 
-            {/* Mirror reflection overlay */}
-            <div style={{
-              position: 'absolute',
-              top: '-20%',
-              left: '-20%',
-              right: '-20%',
-              height: '100%',
-              background: 'linear-gradient(to bottom right, rgba(255,255,255,0.1) 0%, transparent 60%)',
-              transform: 'rotate(-15deg)',
-              pointerEvents: 'none'
-            }}></div>
-
             <div style={{ display: 'flex', gap: '30px', flexWrap: 'wrap' }} className="cert-detailed-split">
-              
               {/* Image side */}
-              <div 
-                style={{ 
-                  flex: '1', 
-                  minWidth: 'min(300px, 100%)',
-                  borderRadius: '12px', 
-                  overflow: 'hidden', 
-                  border: '1px solid rgba(212, 175, 55, 0.4)',
-                  boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
-                  cursor: 'pointer',
-                  position: 'relative',
-                  zIndex: 2
-                }}
+              <div
+                className="neo-modal-image-frame"
+                style={{ flex: '1', minWidth: 'min(300px, 100%)', cursor: 'pointer', position: 'relative', zIndex: 2 }}
                 onClick={() => setIsFullScreenImg(!isFullScreenImg)}
               >
-                <img 
-                  src={activeCertificate.driveImageUrl} 
-                  alt={activeCertificate.event} 
-                  style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', background: '#000', transition: 'transform 0.4s' }} 
+                <img
+                  src={activeCertificate.driveImageUrl}
+                  alt={activeCertificate.event}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', transition: 'transform 0.4s' }}
                   onError={(e) => { e.target.src = '/vite.svg'; }}
                 />
                 {!isFullScreenImg && (
-                  <div style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'rgba(0,0,0,0.3)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    opacity: 0,
-                    transition: 'opacity 0.3s',
-                    color: '#FFF'
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.opacity = 1}
-                  onMouseLeave={e => e.currentTarget.style.opacity = 0}
-                  >
-                    <div style={{ background: 'rgba(212,175,55,0.8)', padding: '10px', borderRadius: '50%', color: '#000' }}>
-                       <FaExpand size={24} />
+                  <div className="neo-expand-overlay">
+                    <div className="neo-expand-badge">
+                      <FaExpand size={20} />
                     </div>
                   </div>
                 )}
@@ -1082,85 +911,77 @@ const Certifications = ({ data, limit }) => {
               {/* Details side */}
               <div style={{ flex: '1', minWidth: 'min(300px, 100%)', display: 'flex', flexDirection: 'column', justifyContent: 'center', zIndex: 2 }}>
                 <div style={{ marginBottom: '20px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                     <span style={{ fontSize: '2.5rem', color: 'var(--accent-secondary)', filter: 'drop-shadow(0 0 10px rgba(6, 182, 212, 0.4))', marginBottom: '10px', display: 'inline-flex', alignItems: 'center' }}>{getCertIcon(activeCertificate.emoji)}</span>
-                    <h3 style={{ fontSize: '1.8rem', color: '#d4af37', marginBottom: '10px', fontWeight: 'bold' }}>{activeCertificate.title}</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                    <span className="card-lead-icon">{getCertIcon(activeCertificate.emoji)}</span>
+                    <h3 style={{ fontSize: '1.7rem', color: 'var(--text-primary)', fontWeight: '800', margin: 0 }}>{activeCertificate.title}</h3>
                   </div>
-                  <h4 style={{ fontSize: '1.3rem', color: '#60a5fa', marginBottom: '15px' }}>{activeCertificate.event}</h4>
+                  <h4 style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', fontWeight: '700', margin: 0 }}>{activeCertificate.event}</h4>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px', padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <SiGoogle style={{ color: '#4285F4', fontSize: '1.8rem', opacity: activeCertificate.issuer.includes("Google") ? 1 : 0.2 }} />
+                <div className="neo-issuer-card">
+                  <SiGoogle style={{ color: 'var(--text-primary)', fontSize: '1.6rem', opacity: activeCertificate.issuer.includes("Google") ? 1 : 0.25 }} />
                   <div>
-                    <p style={{ margin: 0, fontWeight: '600', color: '#f8fafc', fontSize: '1.1rem' }}>{activeCertificate.issuer}</p>
-                    {activeCertificate.subIssuer && <p style={{ margin: 0, fontSize: '0.9rem', color: '#94a3b8' }}>{activeCertificate.subIssuer}</p>}
+                    <p style={{ margin: 0, fontWeight: '700', color: 'var(--text-primary)', fontSize: '1.05rem' }}>{activeCertificate.issuer}</p>
+                    {activeCertificate.subIssuer && <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-tertiary)' }}>{activeCertificate.subIssuer}</p>}
                   </div>
                 </div>
 
-                <p style={{ color: '#cbd5e1', lineHeight: '1.7', marginBottom: '25px', fontSize: '1.05rem' }}>
+                <p style={{ color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '25px', fontSize: '1.02rem' }}>
                   {activeCertificate.description}
                 </p>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', flexWrap: 'wrap', gap: '15px' }}>
-                   <span style={{ background: 'linear-gradient(90deg, #1e3a8a, #3b82f6)', color: '#fff', padding: '8px 16px', borderRadius: '6px', fontWeight: 'bold', border: '1px solid #60a5fa', boxShadow: '0 4px 10px rgba(30,58,138,0.4)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span className="neo-pill-dark" style={{ padding: '10px 18px', fontSize: '0.88rem', gap: '8px' }}>
                     <FaCalendarAlt /> Issued: {activeCertificate.date}
                   </span>
-                  
+
                   {activeCertificate.driveId && (
                     <InteractiveHoverButton
                       as="a"
                       href={`https://drive.google.com/file/d/${activeCertificate.driveId}/view`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{
-                        background: '#d4af37',
-                        color: '#000',
-                        textDecoration: 'none',
-                        fontWeight: '700',
-                        border: '1px solid #d4af37',
-                      }}
                     >
                       <FaExternalLinkAlt /> Open in New Tab
                     </InteractiveHoverButton>
                   )}
                 </div>
-                
+
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '20px' }}>
                   {(activeCertificate.tags || []).map((tag, tIdx) => (
-                    <span key={tIdx} style={{ fontSize: '0.8rem', background: 'rgba(212, 175, 55, 0.1)', color: '#d4af37', padding: '5px 12px', borderRadius: '999px', border: '1px solid rgba(212, 175, 55, 0.5)' }}>
+                    <span key={tIdx} className="neo-tag">
                       #{tag}
                     </span>
                   ))}
                 </div>
               </div>
-
             </div>
           </div>
         </div>
       )}
 
-      {/* Extreme Full Screen Image View inside the Floating Window */}
+      {/* Fullscreen Image Overlay */}
       {isFullScreenImg && activeCertificate && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0,0,0,0.95)',
-          zIndex: 999999,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center'
-        }}
-        onClick={() => setIsFullScreenImg(false)}
+        <div
+          className="neo-fullscreen-overlay"
+          onClick={() => setIsFullScreenImg(false)}
         >
-          <button style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: '#fff', fontSize: '2rem', cursor: 'pointer' }}><FaTimes /></button>
-          <img src={activeCertificate.driveImageUrl} alt={activeCertificate.event} style={{ maxHeight: '90vh', maxWidth: '90vw', objectFit: 'contain' }} />
+          <button
+            type="button"
+            className="modal-close-btn"
+            onClick={() => setIsFullScreenImg(false)}
+            aria-label="Close fullscreen image"
+            style={{ position: 'absolute', top: '20px', right: '20px' }}
+          >
+            <FaTimes />
+          </button>
+          <img
+            src={activeCertificate.driveImageUrl}
+            alt={activeCertificate.event}
+            style={{ maxHeight: '90vh', maxWidth: '90vw', objectFit: 'contain', borderRadius: '12px' }}
+          />
         </div>
       )}
-
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(30px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-      `}} />
     </section>
   )
 }

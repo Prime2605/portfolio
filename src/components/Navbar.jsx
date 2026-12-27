@@ -80,17 +80,23 @@ const Navbar = () => {
         </button>
 
         <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className={activeSection === item.href.substring(1) || (location.pathname === item.href && item.href !== '/') ? 'active' : ''}
-                onClick={(e) => handleNavClick(e, item.href)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {navItems.map((item) => {
+            const isHash = item.href.startsWith('#')
+            const isActive = isHash
+              ? location.pathname === '/' && activeSection === item.href.substring(1)
+              : location.pathname.startsWith(item.href)
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className={isActive ? 'active' : ''}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </nav>

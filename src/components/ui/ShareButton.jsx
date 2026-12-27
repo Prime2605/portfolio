@@ -37,37 +37,31 @@ const ShareModal = ({ isOpen, onClose, title, text, url }) => {
     {
       name: 'WhatsApp',
       icon: <FaWhatsapp />,
-      color: '#25D366',
       href: `https://wa.me/?text=${encodeURIComponent(`${title}${text ? ` — ${text}` : ''}\n${url}`)}`,
     },
     {
       name: 'LinkedIn',
       icon: <FaLinkedinIn />,
-      color: '#0A66C2',
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
     },
     {
       name: 'X',
       icon: <FaXTwitter />,
-      color: '#f8fafc',
       href: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
     },
     {
       name: 'Telegram',
       icon: <FaTelegramPlane />,
-      color: '#26A5E4',
       href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`,
     },
     {
       name: 'Facebook',
       icon: <FaFacebookF />,
-      color: '#1877F2',
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
     },
     {
       name: 'Email',
       icon: <FaEnvelope />,
-      color: '#f59e0b',
       href: `mailto:?subject=${encodedSubject}&body=${encodedBody}`,
     },
   ]
@@ -124,7 +118,6 @@ const ShareModal = ({ isOpen, onClose, title, text, url }) => {
               target={app.name === 'Email' ? undefined : '_blank'}
               rel={app.name === 'Email' ? undefined : 'noopener noreferrer'}
               className="share-app-tile"
-              style={{ '--app-color': app.color }}
               onClick={() => setTimeout(onClose, 150)}
             >
               <span className="share-app-icon">{app.icon}</span>

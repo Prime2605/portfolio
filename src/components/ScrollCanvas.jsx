@@ -274,7 +274,7 @@ const ScrollCanvas = () => {
             zIndex: -2,
             pointerEvents: 'none',
             display: 'block',
-            filter: 'blur(3.5px) brightness(0.44) contrast(1.2) saturate(0.85)',
+            filter: 'grayscale(1) invert(1) contrast(1.05) opacity(0.10) blur(4px)',
             transform: 'scale(1.04)',
             transition: 'filter 0.5s ease',
           }}
@@ -296,7 +296,7 @@ const ScrollCanvas = () => {
             zIndex: -2,
             pointerEvents: 'none',
             display: 'block',
-            filter: 'brightness(0.44) contrast(1.2) saturate(0.85)',
+            filter: 'grayscale(1) invert(1) opacity(0.08)',
           }}
         />
       )}
@@ -309,7 +309,7 @@ const ScrollCanvas = () => {
           height: '100vh',
           zIndex: -1,
           pointerEvents: 'none',
-          background: 'radial-gradient(circle at center, transparent 15%, rgba(10, 10, 15, 0.45) 55%, rgba(5, 5, 8, 0.88) 100%)',
+          background: 'radial-gradient(circle at center, rgba(236, 239, 244, 0.72) 15%, rgba(236, 239, 244, 0.88) 60%, rgba(236, 239, 244, 0.96) 100%)',
         }}
       />
     </>

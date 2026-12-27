@@ -17,7 +17,7 @@ const Footer = () => {
             <li><a href="#contact">Contact</a></li>
           </ul>
           <p className="footer-text">
-            © {year} Prime R S. Crafted with <FaHeart style={{ color: 'var(--accent-rose)', verticalAlign: 'middle', fontSize: '0.8rem' }} /> and lots of code.
+            © {year} Prime R S. Crafted with <FaHeart style={{ color: 'var(--text-primary)', verticalAlign: 'middle', fontSize: '0.8rem' }} /> and lots of code.
           </p>
         </div>
       </div>

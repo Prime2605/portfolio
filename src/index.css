@@ -1,56 +1,60 @@
 /* ===== PRIME R S PORTFOLIO - DESIGN SYSTEM ===== */
-/* Dark Royal Glowing Theme with Glassmorphism & Jelly Effects */
+/* Ultimate Pure White & Black Neomorphism + Glassmorphism ("Neoglassmorphism") */
 
 :root {
-  /* ─── Core Colors ─── */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #0f0f1a;
-  --bg-tertiary: #141428;
-  --bg-card: rgba(20, 20, 45, 0.6);
-  --bg-glass: rgba(255, 255, 255, 0.03);
-  --bg-glass-hover: rgba(255, 255, 255, 0.06);
-  --bg-overlay: rgba(0, 0, 0, 0.6);
-  --bg-highlight: rgba(124, 58, 237, 0.1);
-  --bg-highlight-blue: rgba(6, 182, 212, 0.1);
-  --bg-highlight-green: rgba(168, 85, 247, 0.1);
+  /* ─── Architectural Monochrome Surfaces ─── */
+  --bg-primary: #eceff4;
+  --bg-secondary: #f4f6fa;
+  --bg-tertiary: #e2e6ee;
+  --bg-card: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 244, 249, 0.72) 100%);
+  --bg-glass: rgba(255, 255, 255, 0.68);
+  --bg-glass-hover: rgba(255, 255, 255, 0.94);
+  --bg-overlay: rgba(255, 255, 255, 0.78);
+  --bg-highlight: #e5e9f0;
+  --bg-highlight-blue: #e5e9f0;
+  --bg-highlight-green: #09090b;
 
-  /* ─── Royal Accent Colors ─── */
-  --accent-primary: #7c3aed;
-  --accent-secondary: #06b6d4;
-  --accent-tertiary: #a855f7;
-  --accent-gold: #f59e0b;
-  --accent-rose: #f43f5e;
-  --accent-emerald: #10b981;
-  
-  /* ─── Gradient Definitions ─── */
-  --gradient-royal: linear-gradient(135deg, #7c3aed 0%, #06b6d4 50%, #a855f7 100%);
-  --gradient-glow: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-  --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);
-  --gradient-card: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
-  --gradient-bg: radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 50%),
-                 radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.06) 0%, transparent 50%),
-                 radial-gradient(ellipse at 50% 80%, rgba(168, 85, 247, 0.04) 0%, transparent 50%);
+  /* ─── High-Contrast Ink & Inverted Monochrome Accents ─── */
+  --accent-primary: #09090b;
+  --accent-secondary: #18181b;
+  --accent-tertiary: #27272a;
+  --accent-gold: #09090b;
+  --accent-rose: #09090b;
+  --accent-emerald: #ffffff;
+  --accent-blue: #09090b;
 
-  /* ─── Text Colors ─── */
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-tertiary: #64748b;
-  --text-accent: #c4b5fd;
-  
-  /* ─── Borders ─── */
-  --border-glass: rgba(124, 58, 237, 0.15);
-  --border-glow: rgba(124, 58, 237, 0.3);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-highlight: rgba(124, 58, 237, 0.2);
-  --border-highlight-blue: rgba(6, 182, 212, 0.2);
-  --border-highlight-green: rgba(168, 85, 247, 0.2);
+  /* ─── Monochrome Gradient Definitions ─── */
+  --gradient-royal: linear-gradient(135deg, #09090b 0%, #3f3f46 100%);
+  --gradient-glow: linear-gradient(135deg, #09090b 0%, #27272a 100%);
+  --gradient-cyan: linear-gradient(135deg, #18181b 0%, #52525b 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(236, 239, 244, 0.72) 100%);
+  --gradient-bg: radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.85) 0%, transparent 50%),
+                 radial-gradient(circle at 82% 75%, rgba(212, 218, 228, 0.55) 0%, transparent 55%);
 
-  /* ─── Shadows ─── */
-  --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.15), 0 0 60px rgba(124, 58, 237, 0.05);
-  --shadow-glow-strong: 0 0 30px rgba(124, 58, 237, 0.25), 0 0 80px rgba(124, 58, 237, 0.1);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.3);
-  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.4);
-  
+  /* ─── Typography Colors (Crisp Black Ink on Light Surfaces) ─── */
+  --text-primary: #09090b;
+  --text-secondary: #3f3f46;
+  --text-tertiary: #52525b;
+  --text-accent: #09090b;
+
+  /* ─── Specular Glass Hairline Borders ─── */
+  --border-glass: rgba(255, 255, 255, 0.85);
+  --border-glow: rgba(9, 9, 11, 0.22);
+  --border-subtle: rgba(9, 9, 11, 0.08);
+  --border-color: rgba(9, 9, 11, 0.1);
+  --border-highlight: rgba(9, 9, 11, 0.12);
+  --border-highlight-blue: rgba(9, 9, 11, 0.12);
+  --border-highlight-green: #09090b;
+
+  /* ─── Pure Calibrated Neomorphism Shadows (Zero Neon Glows) ─── */
+  --shadow-glow: none;
+  --shadow-glow-strong: none;
+  --shadow-neumorphic-out: -8px -8px 18px rgba(255, 255, 255, 0.92), 8px 8px 18px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-neumorphic-in: inset 4px 4px 9px rgba(15, 23, 42, 0.08), inset -4px -4px 9px rgba(255, 255, 255, 0.95);
+  --shadow-neumorphic-dark: -4px -4px 12px rgba(255, 255, 255, 0.85), 5px 6px 14px rgba(0, 0, 0, 0.16);
+  --shadow-card: var(--shadow-neumorphic-out);
+  --shadow-elevated: -10px -10px 24px rgba(255, 255, 255, 0.92), 12px 12px 28px rgba(15, 23, 42, 0.10);
+
   /* ─── Typography ─── */
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
@@ -62,11 +66,11 @@
   --border-radius: 16px;
   --border-radius-lg: 24px;
   --border-radius-xl: 32px;
-  
+
   /* ─── Transitions ─── */
-  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  --transition-jelly: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1.4);
+  --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --transition-jelly: all 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.2);
 }
 
 html.dark {
@@ -1980,8 +1984,8 @@ body {
   .footer,
   .section-header {
     background: var(--bg-card) !important; /* solid neumorphic surface */
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
     border: none !important;
     
     /* Double-shadow for soft extruded neumorphic depth */
@@ -2107,7 +2111,8 @@ body {
   }
 
   .navbar-links a.active {
-    background: #0b0b14 !important;
+    background: #09090b !important;
+    color: #ffffff !important;
     box-shadow: 
       inset 3px 3px 8px rgba(0, 0, 0, 0.8), 
       inset -3px -3px 8px rgba(255, 255, 255, 0.02) !important;
@@ -2702,7 +2707,7 @@ body {
   /* Sticky Top Navbar Refinement */
   .navbar {
     padding: 12px 0 !important;
-    background: rgba(10, 10, 15, 0.75) !important;
+    background: var(--bg-card) !important;
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
@@ -2715,7 +2720,7 @@ body {
   .navbar-links {
     width: 100% !important;
     height: 100vh !important;
-    background: rgba(5, 5, 10, 0.95) !important;
+    background: rgba(236, 239, 244, 0.96) !important;
     backdrop-filter: blur(25px) !important;
     -webkit-backdrop-filter: blur(25px) !important;
     align-items: flex-start !important;
@@ -2745,11 +2750,11 @@ body {
 
   /* Cards & Glassmorphism refinements (sleeker borders) */
   .glass-card, .neumorphic-card, .neumorphic-card-inset {
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02) !important;
     padding: 16px !important; /* Strict 16px padding */
     border-radius: 16px !important;
-    background: rgba(10, 10, 15, 0.75) !important;
+    background: var(--bg-card) !important;
     backdrop-filter: blur(50px) !important;
     -webkit-backdrop-filter: blur(50px) !important;
     margin-bottom: 16px !important;
@@ -3257,4 +3262,895 @@ body {
 .share-copy-btn.copied {
   background: #10b981;
   color: #052e16;
+}
+
+
+/* ==========================================================================
+   ULTIMATE WHITE & BLACK NEOMORPHISM + GLASSMORPHISM SYSTEM
+   ========================================================================== */
+
+/* Base & Background Cleanup (Zero unprofessional orbs / cursor glow / text glow) */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.app-background::after,
+.orb,
+.cursor-glow {
+  display: none !important;
+}
+
+.glow-text {
+  text-shadow: none !important;
+}
+
+/* Splash Screen (Alabaster & Obsidian Black) */
+.premium-splash,
+.loading-screen {
+  background: var(--bg-primary) !important;
+}
+
+.splash-title,
+.loading-logo {
+  background: none !important;
+  -webkit-text-fill-color: #09090b !important;
+  color: #09090b !important;
+  letter-spacing: 0.04em;
+}
+
+.splash-subtitle {
+  color: var(--text-tertiary) !important;
+}
+
+.splash-progress,
+.loading-bar {
+  background: var(--bg-tertiary) !important;
+  box-shadow: var(--shadow-neumorphic-in) !important;
+  height: 4px !important;
+}
+
+.splash-progress-bar,
+.loading-bar-fill {
+  background: #09090b !important;
+}
+
+/* Navbar (Frosted Alabaster Neoglass + High-Contrast Black Active Pill) */
+.navbar {
+  background: rgba(236, 239, 244, 0.65);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.navbar.scrolled {
+  background: rgba(236, 239, 244, 0.88) !important;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.08) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+.navbar-logo {
+  background: none !important;
+  -webkit-text-fill-color: #09090b !important;
+  color: #09090b !important;
+  font-weight: 900;
+}
+
+.menu-toggle span {
+  background: #09090b !important;
+}
+
+.navbar-links a {
+  color: var(--text-secondary) !important;
+  font-weight: 600;
+}
+
+.navbar-links a:hover {
+  color: #09090b !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+.navbar-links a.active {
+  background: #09090b !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+/* Section Headers */
+.section-label {
+  color: var(--text-tertiary) !important;
+  font-weight: 700;
+}
+
+.section-title {
+  color: #09090b !important;
+  -webkit-text-fill-color: #09090b !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+.section-subtitle {
+  color: var(--text-secondary) !important;
+}
+
+/* Unified Pure Neomorphism + Glassmorphism Card Surfaces */
+.glass-card,
+.project-card,
+.education-card,
+.about-image-card,
+.about-content,
+.document-card,
+.cert-card,
+.hero-text,
+.footer,
+.section-header,
+.gallery-branch,
+.neumorphic-card,
+.contact-info-card,
+.contact-form-card {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Remove unprofessional reflective glare bars & neon borders */
+.glass-card::before,
+.education-card::after,
+.project-card::after,
+.about-image-card::after,
+.about-content::after,
+.info-item::after,
+.glass-card::after,
+.document-card::after,
+.cert-card::after,
+.hero-text::after,
+.footer::after,
+.section-header::after {
+  display: none !important;
+}
+
+.project-card:hover,
+.cert-card.neo-card-interactive:hover,
+.document-card:hover,
+.glass-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(9, 9, 11, 0.16) !important;
+  box-shadow: var(--shadow-elevated) !important;
+}
+
+.education-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--shadow-elevated) !important;
+}
+
+.cert-card.neo-card-interactive {
+  border-radius: 24px !important;
+  padding: 28px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  overflow: hidden !important;
+  height: 100% !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+.neo-card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #09090b;
+  margin-bottom: 10px;
+  line-height: 1.3;
+  position: relative;
+  z-index: 1;
+}
+
+.neo-issuer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.neo-dot-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #09090b;
+  flex-shrink: 0;
+}
+
+.neo-issuer-name {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* Inset / Pressed Neomorphic Wells (Info boxes, Stats, Gallery items, Inputs, Tags) */
+.info-item,
+.contact-item,
+.stat-item,
+.gallery-item,
+.neumorphic-card-inset,
+.about-image-placeholder,
+.event-details,
+.neo-issuer-card {
+  background: rgba(232, 236, 243, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow: var(--shadow-neumorphic-in) !important;
+  color: var(--text-primary) !important;
+}
+
+.neo-issuer-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.stat-number {
+  background: none !important;
+  -webkit-text-fill-color: #09090b !important;
+  color: #09090b !important;
+  font-weight: 900 !important;
+}
+
+.stat-label,
+.info-label,
+.contact-item-label {
+  color: var(--text-tertiary) !important;
+}
+
+.info-value,
+.contact-item-text {
+  color: #09090b !important;
+  font-weight: 700;
+}
+
+.info-icon,
+.contact-item-icon,
+.skill-category-icon {
+  background: #09090b !important;
+  color: #ffffff !important;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+/* Hero Section Monochrome */
+.hero-name {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+.hero-name:hover {
+  border-color: rgba(9, 9, 11, 0.2) !important;
+  box-shadow: var(--shadow-elevated) !important;
+}
+
+.hero-name .highlight {
+  background: none !important;
+  -webkit-text-fill-color: #09090b !important;
+  color: #09090b !important;
+}
+
+.hero-greeting {
+  color: var(--text-tertiary) !important;
+  font-weight: 700;
+}
+
+.hero-tagline,
+.hero-tagline span {
+  color: #09090b !important;
+  font-weight: 700;
+}
+
+.hero-description {
+  color: var(--text-secondary) !important;
+}
+
+.hero-socials a,
+.contact-social-link {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+.hero-socials a:hover,
+.contact-social-link:hover {
+  background: #09090b !important;
+  color: #ffffff !important;
+  border-color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+/* Lead Icons & Action Icons */
+.card-lead-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(232, 236, 243, 0.85);
+  box-shadow: var(--shadow-neumorphic-in);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #09090b;
+  font-size: 1.5rem;
+}
+
+.project-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-neumorphic-out);
+  color: #09090b;
+  font-size: 1rem;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.project-action-icon:hover {
+  background: #09090b;
+  color: #ffffff;
+  border-color: #09090b;
+  transform: translateY(-1px);
+}
+
+/* Document Icon Wells */
+.doc-icon-well {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(232, 236, 243, 0.9);
+  box-shadow: var(--shadow-neumorphic-in);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  color: #09090b;
+  margin-bottom: 28px;
+}
+
+.doc-icon-well-dark {
+  background: #09090b;
+  color: #ffffff;
+  box-shadow: var(--shadow-neumorphic-dark);
+  border-color: #09090b;
+}
+
+/* Skills Marquee & Tags */
+.velocity-skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  margin: 0 12px;
+  color: #09090b;
+  font-weight: 700;
+  font-size: 1.05rem;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-neumorphic-out);
+}
+
+.velocity-skill-badge-dark {
+  background: #09090b;
+  color: #ffffff;
+  border-color: #09090b;
+  box-shadow: var(--shadow-neumorphic-dark);
+}
+
+.velocity-skill-icon {
+  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skill-tag,
+.neo-tag {
+  background: rgba(232, 236, 243, 0.88) !important;
+  color: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: var(--shadow-neumorphic-in) !important;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.skill-tag:hover {
+  background: #09090b !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+  transform: translateY(-2px);
+}
+
+/* Monochrome High-Contrast Pills (Light vs Solid Black Inverted) */
+.neo-pill-light {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #09090b;
+  background: rgba(232, 236, 243, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-neumorphic-in);
+  letter-spacing: 0.02em;
+}
+
+.neo-pill-dark,
+.neo-badge-dark {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #09090b;
+  border: 1px solid #09090b;
+  box-shadow: var(--shadow-neumorphic-dark);
+  letter-spacing: 0.02em;
+}
+
+.neo-badge-dark {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Category Filter Tabs (Certifications & Experience) */
+.neo-tab-btn,
+.neo-subtab-btn {
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-neumorphic-out);
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+.neo-subtab-btn {
+  padding: 8px 20px;
+  font-size: 0.82rem;
+}
+
+.neo-tab-btn:hover,
+.neo-subtab-btn:hover {
+  color: #09090b;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.neo-tab-btn.active,
+.neo-subtab-btn.active {
+  background: #09090b !important;
+  color: #ffffff !important;
+  border-color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+/* InteractiveHoverButton & Jelly Buttons (Black & White Vice-Versa Inversion) */
+.interactive-hover-btn {
+  background: var(--bg-card) !important;
+  color: #09090b !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+  backdrop-filter: blur(14px);
+}
+
+.interactive-hover-btn:hover {
+  border-color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+.interactive-hover-btn-dot {
+  background: #09090b !important;
+}
+
+.interactive-hover-btn-overlay {
+  color: #ffffff !important;
+}
+
+.btn-jelly.btn-primary {
+  background: #09090b !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+  border: 1px solid #09090b !important;
+}
+
+.btn-jelly.btn-primary:hover {
+  background: #27272a !important;
+  box-shadow: var(--shadow-elevated) !important;
+}
+
+/* Education Timeline Monochrome */
+.education-timeline {
+  border-left-color: rgba(9, 9, 11, 0.16) !important;
+}
+
+.education-timeline-dot {
+  background: #eceff4 !important;
+  border: 3px solid #09090b !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+/* Contact Inputs (Pressed Neomorphic Wells) */
+.form-group label {
+  color: var(--text-secondary) !important;
+}
+
+.form-input,
+.form-textarea {
+  background: rgba(232, 236, 243, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: var(--shadow-neumorphic-in) !important;
+  color: #09090b !important;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #71717a;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  background: #ffffff !important;
+  border-color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-in), 0 0 0 2px rgba(9, 9, 11, 0.12) !important;
+}
+
+/* Footer */
+.footer {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85) !important;
+}
+
+.footer-logo {
+  background: none !important;
+  -webkit-text-fill-color: #09090b !important;
+  color: #09090b !important;
+}
+
+.footer-links a {
+  color: var(--text-secondary) !important;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  color: #09090b !important;
+}
+
+/* Gallery Tabs & Details */
+.gallery-tab-btn {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+.gallery-tab-btn:hover {
+  color: #09090b !important;
+  border-color: rgba(9, 9, 11, 0.2) !important;
+  background: #ffffff !important;
+}
+
+.gallery-tab-btn.active {
+  background: #09090b !important;
+  color: #ffffff !important;
+  border-color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+.branch-title {
+  color: #09090b !important;
+}
+
+.branch-subtitle {
+  color: var(--text-secondary) !important;
+}
+
+.event-details strong {
+  color: #09090b !important;
+}
+
+/* Modals (White/Alabaster Frosted Neoglass + Black Inverted Accents) */
+.neo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.neo-modal-surface {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(236, 239, 244, 0.9)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff !important;
+  border-radius: 24px;
+  padding: 0 30px 30px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  color: #09090b;
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+.modal-topbar {
+  background: rgba(244, 246, 250, 0.92) !important;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.08) !important;
+}
+
+.modal-close-btn {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+.modal-close-btn:hover {
+  background: #09090b !important;
+  border-color: #09090b !important;
+  color: #ffffff !important;
+}
+
+.neo-modal-image-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e2e6ee;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-neumorphic-in);
+}
+
+.neo-expand-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.neo-modal-image-frame:hover .neo-expand-overlay {
+  opacity: 1;
+}
+
+.neo-expand-badge {
+  background: #09090b;
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.neo-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(236, 239, 244, 0.95);
+  backdrop-filter: blur(18px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+
+/* Unified Back Button (White & Black Neoglass) */
+.back-btn {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+.back-btn-icon {
+  background: #09090b !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.back-btn:hover {
+  border-color: rgba(9, 9, 11, 0.22) !important;
+  color: #09090b !important;
+  box-shadow: var(--shadow-elevated) !important;
+}
+
+/* Share Button & Standardized Share Modal (White & Black Neoglass) */
+.share-trigger-btn {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  color: #09090b !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+}
+
+.share-trigger-btn:hover {
+  background: #09090b !important;
+  border-color: #09090b !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+.share-modal-backdrop {
+  background: rgba(15, 23, 42, 0.35) !important;
+}
+
+.share-modal-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(236, 239, 244, 0.92)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 #ffffff !important;
+  color: #09090b !important;
+  backdrop-filter: blur(26px) saturate(140%) !important;
+}
+
+.share-modal-eyebrow {
+  color: var(--text-tertiary) !important;
+}
+
+.share-modal-title {
+  color: #09090b !important;
+}
+
+.share-app-tile {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: var(--shadow-neumorphic-out) !important;
+  color: #09090b !important;
+}
+
+.share-app-icon {
+  background: rgba(232, 236, 243, 0.9) !important;
+  box-shadow: var(--shadow-neumorphic-in) !important;
+  color: #09090b !important;
+}
+
+.share-app-tile:hover {
+  background: #09090b !important;
+  border-color: #09090b !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-neumorphic-dark) !important;
+}
+
+.share-app-tile:hover .share-app-icon {
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+.share-copy-row {
+  background: rgba(232, 236, 243, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: var(--shadow-neumorphic-in) !important;
+}
+
+.share-copy-input {
+  color: #09090b !important;
+}
+
+.share-copy-btn {
+  background: #09090b !important;
+  color: #ffffff !important;
+}
+
+.share-copy-btn.copied {
+  background: #27272a !important;
+  color: #ffffff !important;
+}
+
+/* Mobile Slide-Out Menu Monochrome Fix */
+@media (max-width: 768px) {
+  .navbar-links {
+    background: rgba(236, 239, 244, 0.97) !important;
+  }
+  .navbar-links li {
+    border-bottom: 1px solid rgba(9, 9, 11, 0.08) !important;
+  }
+  .navbar-links li:first-child {
+    border-top: 1px solid rgba(9, 9, 11, 0.08) !important;
+  }
+  .navbar-links a {
+    color: #18181b !important;
+    padding: 18px 16px !important;
+    border-radius: 12px !important;
+  }
+  .navbar-links a.active {
+    background: #09090b !important;
+    color: #ffffff !important;
+  }
+  .stat-item {
+    background: rgba(232, 236, 243, 0.85) !important;
+    box-shadow: var(--shadow-neumorphic-in) !important;
+  }
+  .skill-tag:hover {
+    box-shadow: var(--shadow-neumorphic-dark) !important;
+  }
+}
+
+/* ===== NAVBAR & MODAL POLISH ===== */
+.navbar-logo {
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1003;
+}
+
+.menu-toggle {
+  position: relative;
+  z-index: 1003;
+}
+
+.navbar-links {
+  gap: 4px;
+}
+
+.navbar-links a {
+  white-space: nowrap;
+  padding: 7px 12px !important;
+  font-size: 0.86rem !important;
+}
+
+.neo-modal-surface {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(240, 244, 249, 0.96)) !important;
+}
+
+@media (max-width: 768px) {
+  .navbar-links {
+    padding: 78px 20px 28px !important;
+    overflow-y: auto !important;
+  }
+  .navbar-links a {
+    font-size: 1.12rem !important;
+    padding: 13px 16px !important;
+  }
 }
