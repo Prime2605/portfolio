@@ -1,8 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FaFilePdf, FaFileAlt } from 'react-icons/fa'
 import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
+import { DocumentViewerModal } from './ui/DocumentViewerModal'
 
 const Documents = () => {
+  const [viewerOpen, setViewerOpen] = useState(false)
+
   return (
     <section className="section" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
       <div className="section-header" data-aos="fade-right">
@@ -37,10 +40,8 @@ const Documents = () => {
 
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <InteractiveHoverButton
-                as="a"
-                href="/Transcript.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+                type="button"
+                onClick={() => setViewerOpen(true)}
                 style={{ flex: 1 }}
               >
                 View Document
@@ -55,6 +56,14 @@ const Documents = () => {
               </InteractiveHoverButton>
             </div>
           </div>
+
+          <DocumentViewerModal
+            isOpen={viewerOpen}
+            onClose={() => setViewerOpen(false)}
+            title="Academic Transcript"
+            url="/Transcript.pdf"
+            downloadName="Prime_RS_Transcript.pdf"
+          />
 
           {/* Card 2: Bio Data */}
           <div

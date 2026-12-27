@@ -22,9 +22,12 @@ import ProjectsPage from './components/ProjectsPage'
 import CertificationsPage from './components/CertificationsPage'
 import ExperiencePage from './components/ExperiencePage'
 import { InteractiveHoverButton } from './components/ui/InteractiveHoverButton'
+import { DocumentViewerModal } from './components/ui/DocumentViewerModal'
+import { PageBackBar } from './components/ui/BackButton'
 
 function AppContent() {
   const [loading, setLoading] = useState(true)
+  const [resumeOpen, setResumeOpen] = useState(false)
   const [portfolioData, setPortfolioData] = useState(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const cursorRef = useRef(null)
@@ -117,7 +120,7 @@ function AppContent() {
               </div>
               <div className="container">
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginTop: '10px' }} data-aos="fade-up">
-                  <InteractiveHoverButton as="a" href="/Prime%20R%20S%20cv.pdf" target="_blank" rel="noopener noreferrer" style={{ padding: '16px 36px', fontSize: '1.1rem' }}>
+                  <InteractiveHoverButton type="button" onClick={() => setResumeOpen(true)} style={{ padding: '16px 36px', fontSize: '1.1rem' }}>
                     View Resume
                   </InteractiveHoverButton>
                   <InteractiveHoverButton as="a" href="/Prime%20R%20S%20cv.pdf" download="Prime R S cv.pdf" style={{ padding: '16px 36px', fontSize: '1.1rem' }}>
@@ -126,6 +129,13 @@ function AppContent() {
                 </div>
               </div>
             </section>
+            <DocumentViewerModal
+              isOpen={resumeOpen}
+              onClose={() => setResumeOpen(false)}
+              title="Prime R S — Resume"
+              url="/Prime%20R%20S%20cv.pdf"
+              downloadName="Prime R S cv.pdf"
+            />
             <div id="other-documents">
               <Documents />
             </div>
@@ -140,6 +150,12 @@ function AppContent() {
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/gallery/:eventId" element={<GalleryPage />} />
         <Route path="/projects" element={<ProjectsPage data={portfolioData?.projects} />} />
+        <Route path="/documents" element={
+          <div className="section-container" style={{ minHeight: '100vh', paddingTop: '100px', paddingBottom: '80px' }}>
+            <PageBackBar to="/" label="Back to Home" />
+            <Documents />
+          </div>
+        } />
         <Route path="/achievements" element={<CertificationsPage data={portfolioData?.certifications} />} />
         <Route path="/achievements/:topic" element={<CertificationsPage data={portfolioData?.certifications} />} />
         <Route path="/certifications" element={<CertificationsPage data={portfolioData?.certifications} />} />
