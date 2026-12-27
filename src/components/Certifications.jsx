@@ -704,11 +704,32 @@ export const certificationsData = baseCertificationsData.map(cert => ({
   )
 }));
 
-const Certifications = ({ data, limit }) => {
+const TOPIC_CONFIG = {
+  courses: { category: 'Courses', tab: 'Courses', title: 'Courses' },
+  hackathons: { category: 'Hackathons', tab: 'Hackathons', title: 'Hackathons' },
+  quizzes: { category: 'Quiz', tab: 'Quiz', title: 'Quizzes' },
+  'technical-events': { category: 'Others', tab: 'Technical Events', title: 'Technical Events' },
+}
+
+const getTopicSlug = (category) => {
+  if (category === 'Courses') return 'courses'
+  if (category === 'Hackathons') return 'hackathons'
+  if (category === 'Quiz') return 'quizzes'
+  return 'technical-events'
+}
+
+const Certifications = ({ data, limit, topic }) => {
   const certs = data || certificationsData
-  const [activeTab, setActiveTab] = useState('Hackathons')
+  const topicInfo = topic ? TOPIC_CONFIG[topic] : null
+  const [activeTab, setActiveTab] = useState(topicInfo ? topicInfo.tab : 'Hackathons')
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [isFullScreenImg, setIsFullScreenImg] = useState(false)
+
+  useEffect(() => {
+    if (topicInfo) {
+      setActiveTab(topicInfo.tab)
+    }
+  }, [topic])
 
   useEffect(() => {
     const certId = new URLSearchParams(window.location.search).get('cert')
@@ -722,6 +743,7 @@ const Certifications = ({ data, limit }) => {
 
   const tabs = ['Courses', 'Hackathons', 'Quiz', 'Technical Events'];
   const filteredCerts = certs.filter(cert => {
+    if (topicInfo) return cert.category === topicInfo.category
     if (activeTab === 'Technical Events') return cert.category === 'Others';
     return cert.category === activeTab;
   });
@@ -748,28 +770,25 @@ const Certifications = ({ data, limit }) => {
 
   return (
     <section className="section" id="achievements">
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">{topicInfo ? topicInfo.title : 'Achievements'}</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// Recognition and validation</span>
-          <h2 className="section-title">Achievements</h2>
-          <p className="section-subtitle">
-            Verified skills through specialized courses, hackathons, and technical events
-          </p>
-        </div>
-
-        {/* 1. Category Buttons */}
-        <div className="cert-filters" data-aos="fade-up" style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '32px', flexWrap: 'wrap' }}>
-          {tabs.map(tab => (
-            <button
-              key={tab}
-              type="button"
-              onClick={() => setActiveTab(tab)}
-              className={`neo-tab-btn ${activeTab === tab ? 'active' : ''}`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
+        {/* 1. Category Buttons (shown only on unfiltered /achievements view) */}
+        {!topicInfo && (
+          <div className="cert-filters" data-aos="fade-up" style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '32px', flexWrap: 'wrap' }}>
+            {tabs.map(tab => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={`neo-tab-btn ${activeTab === tab ? 'active' : ''}`}
+              >
+                {tab === 'Quiz' ? 'Quizzes' : tab}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* 2. Grid of Certificate Cards */}
         <div className="cert-grid" data-aos="fade-up" style={{
@@ -794,7 +813,7 @@ const Certifications = ({ data, limit }) => {
                   <ShareButton
                     title={cert.event}
                     text={`${cert.title} — ${cert.issuer} (${cert.date})`}
-                    url={`/certifications?cert=${encodeURIComponent(cert.id)}`}
+                    url={`/achievements/${getTopicSlug(cert.category)}?cert=${encodeURIComponent(cert.id)}`}
                   />
                 </div>
               </div>
@@ -873,7 +892,7 @@ const Certifications = ({ data, limit }) => {
                   label="Share"
                   title={activeCertificate.event}
                   text={`${activeCertificate.title} — ${activeCertificate.issuer} (${activeCertificate.date})`}
-                  url={`/certifications?cert=${encodeURIComponent(activeCertificate.id)}`}
+                  url={`/achievements/${getTopicSlug(activeCertificate.category)}?cert=${encodeURIComponent(activeCertificate.id)}`}
                 />
                 <button
                   type="button"

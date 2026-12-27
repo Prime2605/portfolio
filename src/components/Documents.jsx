@@ -5,14 +5,10 @@ import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
 const Documents = () => {
   return (
     <section className="section" style={{ paddingTop: '80px', paddingBottom: '80px' }}>
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">Other Documents</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// Verification Portfolio</span>
-          <h2 className="section-title">Other Documents</h2>
-          <p className="section-subtitle">
-            Access and download verified copies of my academic records and personal credentials.
-          </p>
-        </div>
 
         <div style={{
           display: 'grid',

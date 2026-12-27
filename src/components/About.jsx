@@ -11,15 +11,10 @@ const About = ({ data }) => {
 
   return (
     <section className="section" id="about">
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">About Me</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// Get to know me</span>
-          <h2 className="section-title">About Me</h2>
-          <p className="section-subtitle">
-            A passionate learner bridging the gap between hardware and software
-          </p>
-        </div>
-
         <div className="about-grid">
           <div className="about-image-wrapper" data-aos="fade-right" data-aos-delay="100">
             <div className="about-image-card">

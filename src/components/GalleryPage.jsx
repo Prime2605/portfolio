@@ -66,7 +66,9 @@ const GalleryPage = () => {
   return (
     <div className="section-container" style={{ minHeight: '100vh', paddingTop: '100px', paddingBottom: '80px' }}>
       <PageBackBar to="/" label="Back to Home" />
-      <h2 className="section-title glow-text" data-aos="fade-up">Gallery</h2>
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">Gallery</h2>
+      </div>
 
       {/* Separate Page Tabs for each event */}
       <div className="gallery-tabs" role="tablist" aria-label="Gallery Events" data-aos="fade-up" data-aos-delay="50">

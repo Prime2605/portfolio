@@ -33,14 +33,10 @@ const Contact = ({ data }) => {
 
   return (
     <section className="section" id="contact">
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">Get In Touch</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// Let's connect</span>
-          <h2 className="section-title">Get In Touch</h2>
-          <p className="section-subtitle">
-            Have a question or want to collaborate? Feel free to reach out!
-          </p>
-        </div>
 
         <div className="contact-container">
           <div className="glass-card contact-info-card" data-aos="fade-right" data-aos-delay="100">

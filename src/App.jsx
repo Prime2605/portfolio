@@ -111,17 +111,12 @@ function AppContent() {
             <Experience data={portfolioData?.certifications} limit={3} />
             <Education data={portfolioData?.education} />
             <Projects data={portfolioData?.projects} limit={3} />
-            <Certifications data={portfolioData?.certifications} limit={3} />
-            <section id="resume" style={{ paddingTop: '80px' }}>
+            <section className="section" id="resume" style={{ paddingTop: '80px' }}>
+              <div className="section-header" data-aos="fade-right">
+                <h2 className="section-title">Resume</h2>
+              </div>
               <div className="container">
-                <div className="section-header" data-aos="fade-up">
-                  <span className="section-label">// Professional Profile</span>
-                  <h2 className="section-title">Resume</h2>
-                  <p className="section-subtitle">
-                    My comprehensive professional resume and curriculum vitae
-                  </p>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginTop: '30px' }} data-aos="fade-up">
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap', marginTop: '10px' }} data-aos="fade-up">
                   <InteractiveHoverButton as="a" href="/Prime%20R%20S%20cv.pdf" target="_blank" rel="noopener noreferrer" style={{ padding: '16px 36px', fontSize: '1.1rem' }}>
                     View Resume
                   </InteractiveHoverButton>
@@ -136,7 +131,7 @@ function AppContent() {
             </div>
             <Contact data={portfolioData?.profile} />
             <div style={{ display: 'flex', justifyContent: 'center', padding: '0 0 80px 0' }}>
-              <Link to="/gallery" className="btn-jelly btn-primary glow-text" style={{ padding: '16px 40px', fontSize: '1.2rem' }}>
+              <Link to="/gallery" className="btn-jelly btn-primary" style={{ padding: '16px 40px', fontSize: '1.2rem' }}>
                 View Gallery
               </Link>
             </div>
@@ -145,7 +140,10 @@ function AppContent() {
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/gallery/:eventId" element={<GalleryPage />} />
         <Route path="/projects" element={<ProjectsPage data={portfolioData?.projects} />} />
+        <Route path="/achievements" element={<CertificationsPage data={portfolioData?.certifications} />} />
+        <Route path="/achievements/:topic" element={<CertificationsPage data={portfolioData?.certifications} />} />
         <Route path="/certifications" element={<CertificationsPage data={portfolioData?.certifications} />} />
+        <Route path="/certifications/:topic" element={<CertificationsPage data={portfolioData?.certifications} />} />
         <Route path="/experience" element={<ExperiencePage data={portfolioData?.certifications} />} />
       </Routes>
       <Footer />

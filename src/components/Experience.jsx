@@ -88,14 +88,10 @@ const Experience = ({ data, limit }) => {
 
   return (
     <section className="section" id="experience">
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">Experience</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// Practical exposure</span>
-          <h2 className="section-title">Experience</h2>
-          <p className="section-subtitle">
-            Workshops and internships gained during my professional and academic journey
-          </p>
-        </div>
 
         {/* 1. Category Buttons */}
         <div className="cert-filters" data-aos="fade-up" style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '26px', flexWrap: 'wrap' }}>

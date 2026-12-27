@@ -31,14 +31,10 @@ const Skills = ({ data }) => {
 
   return (
     <section className="section" id="skills">
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">Skills & Technologies</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// What I work with</span>
-          <h2 className="section-title">Skills & Technologies</h2>
-          <p className="section-subtitle">
-            A versatile skill set spanning both software development and hardware engineering
-          </p>
-        </div>
 
         <ScrollVelocityContainer className="skills-velocity-container" style={{ margin: '40px 0', position: 'relative' }}>
           <ScrollVelocityRow baseVelocity={3} direction={1}>

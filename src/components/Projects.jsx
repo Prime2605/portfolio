@@ -105,14 +105,10 @@ const Projects = ({ data, limit }) => {
 
   return (
     <section className="section" id="projects">
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">Projects</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// What I've built</span>
-          <h2 className="section-title">Projects</h2>
-          <p className="section-subtitle">
-            From hardware security to full-stack web apps — a selection of my work
-          </p>
-        </div>
 
         <div className="projects-grid" style={{
           display: 'grid',

@@ -30,14 +30,10 @@ const Education = ({ data }) => {
 
   return (
     <section className="section" id="education">
+      <div className="section-header" data-aos="fade-right">
+        <h2 className="section-title">Education</h2>
+      </div>
       <div className="container">
-        <div className="section-header" data-aos="fade-up">
-          <span className="section-label">// My academic journey</span>
-          <h2 className="section-title">Education</h2>
-          <p className="section-subtitle">
-            A track record of academic excellence and continuous learning
-          </p>
-        </div>
 
         <div className="timeline education-timeline">
           {(Array.isArray(items) ? items : educationData).map((item, idx) => (
