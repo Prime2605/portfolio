@@ -241,6 +241,20 @@ const baseCertificationsData = [
     tags: ['Cloud', 'Hackathon', '3SVK'],
     description: 'Participated in Season 1 of the National Cloud Innovation Challenge (India\'s Largest Student Cloud Hackathon) organized by 3SVK, Hyderabad, engaging over 2,000+ developers across India.'
   },
+  {
+    id: 'hackathon-enginow',
+    imageExt: 'jpg',
+    category: 'Hackathons',
+    title: 'Certificate of Participation',
+    event: 'Open Source Hackathon',
+    issuer: 'Enginow',
+    subIssuer: 'Government College of Engineering, Erode',
+    date: '2026',
+    color: '#09090b',
+    emoji: '💻',
+    tags: ['Open Source', 'Hackathon', 'Enginow'],
+    description: 'Participated in the Open Source Hackathon organized by Enginow, representing Government College of Engineering, Erode (with QR verification).'
+  },
   
   // Courses (Priority: NPTEL / Gov, Private)
   {
@@ -406,7 +420,7 @@ const baseCertificationsData = [
   {
     id: 'workshop-vlsi',
     category: 'Workshops',
-    subCategory: 'Hardware',
+    subCategory: 'VLSI',
     title: 'Certificate of Participation',
     event: 'VLSI Design and Verification',
     issuer: 'Nandha Engineering College',
@@ -489,6 +503,36 @@ const baseCertificationsData = [
     tags: ['VLSI', 'Semiconductors', 'SoC', 'AI'],
     description: 'Participated in the Free Offline Workshop on "Building a Large-Scale Career in the AI-Powered Semiconductor Industry" organised by Maven Silicon Softech Pvt. Ltd. at Adyar, Chennai on July 25, 2026. Signed by Sivakumar PR (Founder & CEO, Maven Silicon).'
   },
+  {
+    id: 'workshop-iitm-riscv',
+    imageExt: 'jpg',
+    category: 'Workshops',
+    subCategory: 'VLSI',
+    title: 'Certificate of Participation',
+    event: 'Dependable Computing: A RISC-V Perspective (3rd DIR-V Symposium 2026)',
+    issuer: 'Indian Institute of Technology Madras (IIT Madras)',
+    subIssuer: 'NXP Semiconductors & Vyoma Systems • IITM Pravartak / MeitY',
+    date: 'Jul 31, 2026',
+    color: '#09090b',
+    emoji: '🖲️',
+    tags: ['RISC-V', 'VLSI', 'IIT Madras', 'Dependable Computing'],
+    description: 'Successfully participated in the workshop on "Dependable Computing: A RISC-V Perspective", held as part of the 3rd Digital India RISC-V (DIR-V) Symposium 2026 on 31 July 2026 at IIT Madras (IITM Pravartak / MeitY). Organized by NXP Semiconductors & Vyoma Systems, focusing on dependable computing principles, RISC-V architecture, and secure, reliable computing systems. Signed by Prof. V. Kamakoti (Director, IIT Madras).'
+  },
+  {
+    id: 'workshop-nit-durgapur-vlsi',
+    imageExt: 'jpg',
+    category: 'Workshops',
+    subCategory: 'VLSI',
+    title: 'Certificate of Participation',
+    event: 'Two-Day VLSI Workshop (Basics of VLSI)',
+    issuer: 'NIT Durgapur (CCA R&D Cell)',
+    subIssuer: 'Research & Development Cell, Centre for Cognitive Activities',
+    date: '2026',
+    color: '#09090b',
+    emoji: '🖲️',
+    tags: ['VLSI', 'NIT Durgapur', 'Hardware', 'Workshop'],
+    description: 'Successfully attended a Two-Day VLSI Workshop covering the Basics of VLSI conducted by the Research and Development Cell, Centre for Cognitive Activities (CCA), National Institute of Technology, Durgapur. Signed by Dr. Rajat Mahapatra (Faculty Advisor, CCA), Deepika Reddy (Innovation Head RnD, CCA), and Srijan Pramanik (Executive Member, CCA).'
+  },
   
   // Internships
   {
@@ -508,6 +552,20 @@ const baseCertificationsData = [
       { label: 'Project Completion Certificate', url: '/certs/internship-v2v-cert.jpg?v=1' },
       { label: 'Letter of Recommendation', url: '/certs/internship-v2v-lor.jpg?v=1' },
     ],
+  },
+  {
+    id: 'internship-nielit-vlsi',
+    imageExt: 'jpg',
+    category: 'Internships',
+    title: 'Certificate of Internship — Grade S (80%+)',
+    event: 'VLSI Design Flow (RTL to GDS-II)',
+    issuer: 'NIELIT CoE Noida (MeitY, Govt. of India)',
+    subIssuer: 'Cert No: NIELIT/NOI/OL/B67/36891 • 06 Weeks / 90 Hours',
+    date: 'Jun 9 – Jul 27, 2026',
+    color: '#09090b',
+    emoji: '🖲️',
+    tags: ['VLSI', 'RTL to GDS-II', 'Verilog', 'Yosys', 'OpenSTA', 'Magic'],
+    description: 'Completed the 06 Weeks / 90 hours online Internship Program on VLSI Design Flow (RTL to GDS-II) from 09.06.2026 to 27.07.2026 conducted by National Institute of Electronics and Information Technology (NIELIT), CoE Noida (MeitY, Govt. of India) with Grade S (80% and above). Curriculum: Overview of VLSI Design Flow, Hardware Modeling, Verilog (Icarus Verilog), RTL Synthesis (YOSYS), Static Timing Analysis (OpenSTA), Physical Design, Floorplanning, Clock Tree Synthesis, Routing, and Layout Design (Magic Tool). Issued 01.08.2026; digitally signed by Shameem Khan (Officer-in-charge) & Program Coordinator.'
   },
   { 
     id: '1A5UF4Vs1HKMvMZNEeTlWPLm-d8mczyzF', 

@@ -39,7 +39,7 @@ const Experience = ({ data, limit }) => {
   const experienceData = allData.filter(cert => cert.category === 'Workshops' || cert.category === 'Internships')
 
   const [activeTab, setActiveTab] = useState('Internships') // Default category
-  const [activeSubTab, setActiveSubTab] = useState('Software') // Default workshops subcategory to Software
+  const [activeSubTab, setActiveSubTab] = useState('VLSI') // Default workshops subcategory to VLSI
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [fullScreenImgSrc, setFullScreenImgSrc] = useState(null)
 
@@ -99,7 +99,7 @@ const Experience = ({ data, limit }) => {
             <button
               key={tab}
               type="button"
-              onClick={() => { setActiveTab(tab); setActiveSubTab('Software'); }}
+              onClick={() => { setActiveTab(tab); setActiveSubTab('VLSI'); }}
               className={`neo-tab-btn ${activeTab === tab ? 'active' : ''}`}
             >
               {tab}
@@ -110,7 +110,7 @@ const Experience = ({ data, limit }) => {
         {/* 1.5. Workshops Sub-Filters */}
         {activeTab === 'Workshops' && (
           <div className="cert-subfilters" data-aos="fade-up" style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '32px', flexWrap: 'wrap' }}>
-            {['Software', 'VLSI'].map(subTab => (
+            {['VLSI', 'Software'].map(subTab => (
               <button
                 key={subTab}
                 type="button"
