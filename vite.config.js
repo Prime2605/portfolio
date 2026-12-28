@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+const CANONICAL_SITE_URL = 'https://portfolio-phi-puce-28.vercel.app'
+
 const injectOgBaseUrl = () => ({
   name: 'inject-og-base-url',
   transformIndexHtml(html) {
@@ -9,10 +11,10 @@ const injectOgBaseUrl = () => ({
       process.env.VERCEL_PROJECT_PRODUCTION_URL ||
       process.env.VERCEL_BRANCH_URL ||
       process.env.VERCEL_URL ||
-      ''
-    const base = rawHost
-      ? (rawHost.startsWith('http') ? rawHost.replace(/\/+$/, '') : `https://${rawHost}`)
-      : ''
+      CANONICAL_SITE_URL
+    const base = rawHost.startsWith('http')
+      ? rawHost.replace(/\/+$/, '')
+      : `https://${rawHost}`
     return html.replaceAll('%OG_BASE_URL%', base)
   },
 })

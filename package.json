@@ -1,7 +1,12 @@
 {
   "name": "portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
+  "homepage": "https://portfolio-phi-puce-28.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Prime2605/portfolio.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
