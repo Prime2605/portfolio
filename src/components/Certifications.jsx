@@ -491,6 +491,24 @@ const baseCertificationsData = [
   },
   
   // Internships
+  {
+    id: 'internship-v2v-cert',
+    imageExt: 'jpg',
+    category: 'Internships',
+    title: 'Project Completion Certificate & Letter of Recommendation',
+    event: 'Junior Research Intern — StealthX Anti-Radar Drone System',
+    issuer: 'V2V Tech (Vision To Value Technologies)',
+    subIssuer: 'MSME ID: UDYAM-TN-25-0056945 • Issued Dec 22, 2026',
+    date: 'Jun 21 – Dec 21, 2026',
+    color: '#09090b',
+    emoji: '💼',
+    tags: ['Research Intern', 'Power Systems', 'Anti-Radar Drone', 'Testing & Validation'],
+    description: 'Completed a 6-month internship as Junior Research Intern on the StealthX (STX) Advanced Anti-Radar Drone System at V2V Tech. Focused on Power Systems (power management, energy optimization, efficient power distribution, battery management, and stable operation of electronic subsystems) alongside testing, validation, and engineering support. Awarded a Project Completion Certificate and Letter of Recommendation signed by V. Sivaramireddy (Co-Founder & CTO) and Arun Sekar (Founder & CEO).',
+    documents: [
+      { label: 'Project Completion Certificate', url: '/certs/internship-v2v-cert.jpg?v=1' },
+      { label: 'Letter of Recommendation', url: '/certs/internship-v2v-lor.jpg?v=1' },
+    ],
+  },
   { 
     id: '1A5UF4Vs1HKMvMZNEeTlWPLm-d8mczyzF', 
     category: 'Internships', 

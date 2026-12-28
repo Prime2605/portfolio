@@ -41,7 +41,7 @@ const Experience = ({ data, limit }) => {
   const [activeTab, setActiveTab] = useState('Internships') // Default category
   const [activeSubTab, setActiveSubTab] = useState('Software') // Default workshops subcategory to Software
   const [activeCertificate, setActiveCertificate] = useState(null)
-  const [isFullScreenImg, setIsFullScreenImg] = useState(false)
+  const [fullScreenImgSrc, setFullScreenImgSrc] = useState(null)
 
   useEffect(() => {
     const certId = new URLSearchParams(window.location.search).get('cert')
@@ -76,7 +76,7 @@ const Experience = ({ data, limit }) => {
     document.body.style.overflow = 'hidden'
     const onKey = (e) => {
       if (e.key !== 'Escape') return
-      if (isFullScreenImg) setIsFullScreenImg(false)
+      if (fullScreenImgSrc) setFullScreenImgSrc(null)
       else setActiveCertificate(null)
     }
     window.addEventListener('keydown', onKey)
@@ -84,7 +84,7 @@ const Experience = ({ data, limit }) => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [activeCertificate, isFullScreenImg])
+  }, [activeCertificate, fullScreenImgSrc])
 
   return (
     <section className="section" id="experience">
@@ -275,27 +275,42 @@ const Experience = ({ data, limit }) => {
                 </div>
               </div>
 
-              {activeCertificate.driveId && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                  <div
-                    className="neo-modal-image-frame"
-                    onClick={() => setIsFullScreenImg(true)}
-                    style={{
-                      width: '100%',
-                      aspectRatio: '1.414',
-                      cursor: 'zoom-in',
-                      position: 'relative'
-                    }}
-                  >
-                    <img
-                      src={activeCertificate.driveImageUrl}
-                      alt={activeCertificate.event}
-                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                    />
-                    <div className="neo-expand-badge" style={{ position: 'absolute', right: '15px', bottom: '15px' }}>
-                      <FaExpand />
+              {(activeCertificate.documents || (activeCertificate.driveId ? [{ label: activeCertificate.title || activeCertificate.event, url: activeCertificate.driveImageUrl }] : [])).length > 0 && (
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: activeCertificate.documents && activeCertificate.documents.length > 1
+                    ? 'repeat(auto-fit, minmax(260px, 1fr))'
+                    : '1fr',
+                  gap: '18px'
+                }}>
+                  {(activeCertificate.documents || [{ label: '', url: activeCertificate.driveImageUrl }]).map((doc, dIdx) => (
+                    <div key={dIdx} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {doc.label && (
+                        <span style={{ fontSize: '0.85rem', fontWeight: '700', color: 'var(--text-secondary)', letterSpacing: '0.02em' }}>
+                          {doc.label}
+                        </span>
+                      )}
+                      <div
+                        className="neo-modal-image-frame"
+                        onClick={() => setFullScreenImgSrc(doc.url)}
+                        style={{
+                          width: '100%',
+                          aspectRatio: activeCertificate.documents ? '0.75' : '1.414',
+                          cursor: 'zoom-in',
+                          position: 'relative'
+                        }}
+                      >
+                        <img
+                          src={doc.url}
+                          alt={doc.label || activeCertificate.event}
+                          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                        />
+                        <div className="neo-expand-badge" style={{ position: 'absolute', right: '15px', bottom: '15px' }}>
+                          <FaExpand />
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
               )}
             </div>
@@ -304,22 +319,22 @@ const Experience = ({ data, limit }) => {
       )}
 
       {/* Fullscreen Image Overlay */}
-      {isFullScreenImg && activeCertificate && (
+      {fullScreenImgSrc && activeCertificate && (
         <div
           className="neo-fullscreen-overlay"
-          onClick={() => setIsFullScreenImg(false)}
+          onClick={() => setFullScreenImgSrc(null)}
         >
           <button
             type="button"
             className="modal-close-btn"
-            onClick={() => setIsFullScreenImg(false)}
+            onClick={() => setFullScreenImgSrc(null)}
             aria-label="Close fullscreen image"
             style={{ position: 'absolute', top: '20px', right: '20px' }}
           >
             <FaTimes />
           </button>
           <img
-            src={activeCertificate.driveImageUrl}
+            src={fullScreenImgSrc}
             alt={activeCertificate.event}
             style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: '12px' }}
           />
