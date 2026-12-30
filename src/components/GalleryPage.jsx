@@ -6,6 +6,22 @@ import { ShareButton } from './ui/ShareButton'
 // Gallery events. Each event has its own tab & dedicated route (/gallery/:eventId).
 const events = [
   {
+    id: 'iisc-comsol',
+    tabLabel: 'IISc COMSOL 6.4 Workshop',
+    title: 'Indian Institute of Science (IISc), Bangalore',
+    subtitle: 'COMSOL Multiphysics 6.4: Simulation-Driven Engineering with HPC, CUDA & AI',
+    details: [
+      ['Workshop', 'COMSOL Multiphysics 6.4: Simulation-Driven Engineering with HPC, CUDA & AI'],
+      ['Date', '19 June 2026'],
+      ['Venue', 'Indian Institute of Science (IISc), Bangalore'],
+      ['Organised by', 'IISc Bangalore & COMSOL (via Unstop)'],
+      ['Focus Areas', 'Direct/Iterative Solvers, NVIDIA cuDSS Solver & Lumped Battery Simulation'],
+    ],
+    folder: 'iisc-comsol',
+    count: 5,
+    alt: 'COMSOL Multiphysics 6.4 Workshop at IISc Bangalore',
+  },
+  {
     id: 'maven-silicon',
     tabLabel: 'Maven Silicon Chennai Workshop',
     title: 'Maven Silicon, Chennai',
