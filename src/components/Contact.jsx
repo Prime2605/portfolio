@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaLinkedinIn, FaInstagram, FaDiscord, FaPaperPlane } from 'react-icons/fa'
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaLinkedinIn, FaInstagram, FaDiscord, FaWhatsapp } from 'react-icons/fa'
 import { api } from '../lib/api'
 import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
+
+const WHATSAPP_URL = 'https://wa.me/919080996730?text=Hi'
 
 const Contact = ({ data }) => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
@@ -54,13 +56,26 @@ const Contact = ({ data }) => {
                   <div className="contact-item-text">rsprime265@gmail.com</div>
                 </div>
               </div>
-              <div className="contact-item">
+              <a href="tel:+919080996730" className="contact-item" style={{ textDecoration: 'none' }}>
                 <div className="contact-item-icon"><FaPhone /></div>
                 <div>
                   <div className="contact-item-label">Phone</div>
-                  <div className="contact-item-text">+91 908099730</div>
+                  <div className="contact-item-text">+91 9080996730</div>
                 </div>
-              </div>
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-item contact-whatsapp-item"
+                style={{ textDecoration: 'none' }}
+              >
+                <div className="contact-item-icon"><FaWhatsapp /></div>
+                <div>
+                  <div className="contact-item-label">WhatsApp · @prime_r_s</div>
+                  <div className="contact-item-text">+91 9080996730 — Say Hi ↗</div>
+                </div>
+              </a>
               <div className="contact-item">
                 <div className="contact-item-icon"><FaMapMarkerAlt /></div>
                 <div>
@@ -79,6 +94,9 @@ const Contact = ({ data }) => {
               </a>
               <a href="https://www.instagram.com/prime_snkar" target="_blank" rel="noopener noreferrer" className="contact-social-link" aria-label="Instagram" id="contact-instagram">
                 <FaInstagram />
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="contact-social-link" aria-label="WhatsApp" title="WhatsApp (@prime_r_s)" id="contact-whatsapp">
+                <FaWhatsapp />
               </a>
               <a href="https://discord.com" target="_blank" rel="noopener noreferrer" className="contact-social-link" aria-label="Discord" id="contact-discord">
                 <FaDiscord />
@@ -138,9 +156,21 @@ const Contact = ({ data }) => {
                 required
               />
             </div>
-            <InteractiveHoverButton type="submit" className="form-submit w-full" disabled={sending} id="contact-submit" style={{ width: '100%' }}>
-              {sending ? 'Sending...' : 'Send Message'}
-            </InteractiveHoverButton>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <InteractiveHoverButton type="submit" className="form-submit w-full" disabled={sending} id="contact-submit" style={{ width: '100%' }}>
+                {sending ? 'Sending...' : 'Send Message'}
+              </InteractiveHoverButton>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-jelly btn-primary"
+                id="contact-whatsapp-btn"
+                style={{ width: '100%', justifyContent: 'center' }}
+              >
+                <FaWhatsapp style={{ fontSize: '1.15rem' }} /> Chat on WhatsApp (Hi)
+              </a>
+            </div>
             {status && (
               <div className={`form-status ${status.type}`}>
                 {status.message}

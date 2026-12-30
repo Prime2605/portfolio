@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { TypeAnimation } from 'react-type-animation'
-import { FaGithub, FaLinkedinIn, FaInstagram, FaDiscord } from 'react-icons/fa'
+import { FaGithub, FaLinkedinIn, FaInstagram, FaDiscord, FaWhatsapp } from 'react-icons/fa'
 import { HiArrowDown } from 'react-icons/hi'
 import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
 import { PulsatingButton } from './ui/PulsatingButton'
@@ -67,6 +67,9 @@ const Hero = ({ data }) => {
               </a>
               <a href="https://www.instagram.com/prime_snkar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" id="social-instagram">
                 <FaInstagram />
+              </a>
+              <a href="https://wa.me/919080996730?text=Hi" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (@prime_r_s)" id="social-whatsapp">
+                <FaWhatsapp />
               </a>
               <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" id="social-discord">
                 <FaDiscord />
