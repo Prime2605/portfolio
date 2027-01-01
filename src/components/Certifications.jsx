@@ -570,15 +570,15 @@ const baseCertificationsData = [
   { 
     id: '1A5UF4Vs1HKMvMZNEeTlWPLm-d8mczyzF', 
     category: 'Internships', 
-    title: 'Certificate of Internship', 
-    event: 'Ind. Embedded Systems with IOT', 
-    issuer: 'NSIC Chennai', 
-    subIssuer: 'Govt. of India', 
+    title: 'Certificate of Internship — No. 053229', 
+    event: 'Industrial Based Embedded Systems with IoT', 
+    issuer: 'NSIC Technical Services Centre, Chennai', 
+    subIssuer: 'A Govt. of India Enterprise • Cert No: 053229', 
     date: 'Jul 14 – 28, 2025', 
-    color: '#4f46e5', 
+    color: '#09090b', 
     emoji: '🔌', 
-    tags: ['IoT', 'Embedded Systems', 'Internship'],
-    description: 'Completed a comprehensive industrial internship in Embedded Systems and IoT at NSIC Chennai, a Government of India enterprise.'
+    tags: ['Embedded Systems', 'IoT', 'Arduino', 'Proteus PCB'],
+    description: 'Completed a two-week Internship Training on "Industrial Based Embedded Systems with IoT" (14.07.2025 to 28.07.2025) at NSIC Technical Services Centre, The National Small Industries Corporation Limited (A Govt. of India Enterprise), Sector B-24, Guindy Industrial Estate, Ekkaduthangal, Chennai – 600032. Hands-on work covered Proteus 3D PCB design, perfboard circuit soldering, and Arduino/Ultrasonic IoT interfacing. Certificate No. 053229, issued 28.07.2025; signed by Head of Training & Head of Centre.'
   },
 
   // Quiz

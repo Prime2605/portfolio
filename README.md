@@ -94,7 +94,7 @@ module prime (
 | **Internships** | **V2V Tech** Junior Research Intern (*StealthX Anti-Radar Drone System* · Certificate + LOR), **NIELIT CoE Noida** (*VLSI Design Flow RTL-to-GDSII*, Grade S), **NSIC Chennai** (*Embedded Systems & IoT*) | **3** |
 | **Workshops** | **VLSI (Default):** IIT Madras DIR-V RISC-V Symposium, Maven Silicon Chennai, NIT Durgapur, ChipXpert, Edu Fabrica, Nandha Engg. · **Software:** IISc COMSOL, Full Stack, AI Tools | **9** |
 | **Achievements** | **14** Hackathons (1st Prize Smart Campus'26, CONVOLVE 4.0 IIT Guwahati Semi-Finalist, Enginow Open Source) · **11** Courses · **3** Quizzes · **11** Technical Events | **39** |
-| **Gallery** | Dedicated tabbed pages for **IISc COMSOL 6.4 Workshop** (5 photos), **Maven Silicon Chennai** (5 photos), **IIT Madras RISC-V Workshop** (7 photos), and **IIST Trivandrum** (5 photos) | **4 Events** |
+| **Gallery** | Timeline-ordered tabbed pages: **IITM RISC-V** (Jul 2026), **Maven Silicon** (Jul 2026), **IISc COMSOL 6.4** (Jun 2026), **IIST Hackorbital** (Oct 2025), and **NSIC Internship** (Jul 2025) | **5 Events** |
 | **Documents** | `Prime R S cv.pdf` (Resume / CV) & `Transcript.pdf` (Academic Transcript) with instant in-app PDF viewer + direct download | **2 PDFs** |
 
 ---
