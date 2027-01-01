@@ -68,10 +68,10 @@ const Hero = ({ data }) => {
               <a href="https://www.instagram.com/prime_snkar" target="_blank" rel="noopener noreferrer" aria-label="Instagram" id="social-instagram">
                 <FaInstagram />
               </a>
-              <a href="https://wa.me/919080996730?text=Hi" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (@prime_r_s)" id="social-whatsapp">
+              <a href="https://wa.me/919080996730" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp (@prime_r_s)" id="social-whatsapp">
                 <FaWhatsapp />
               </a>
-              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" id="social-discord">
+              <a href="https://discord.gg/jcgPZtW9" target="_blank" rel="noopener noreferrer" aria-label="Discord" id="social-discord">
                 <FaDiscord />
               </a>
             </div>

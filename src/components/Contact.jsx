@@ -3,7 +3,7 @@ import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaLinkedinIn, FaInstagra
 import { api } from '../lib/api'
 import { InteractiveHoverButton } from './ui/InteractiveHoverButton'
 
-const WHATSAPP_URL = 'https://wa.me/919080996730?text=Hi'
+const WHATSAPP_URL = 'https://wa.me/919080996730'
 
 const Contact = ({ data }) => {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
@@ -73,7 +73,7 @@ const Contact = ({ data }) => {
                 <div className="contact-item-icon"><FaWhatsapp /></div>
                 <div>
                   <div className="contact-item-label">WhatsApp · @prime_r_s</div>
-                  <div className="contact-item-text">+91 9080996730 — Say Hi ↗</div>
+                  <div className="contact-item-text">+91 9080996730 ↗</div>
                 </div>
               </a>
               <div className="contact-item">
@@ -98,7 +98,7 @@ const Contact = ({ data }) => {
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="contact-social-link" aria-label="WhatsApp" title="WhatsApp (@prime_r_s)" id="contact-whatsapp">
                 <FaWhatsapp />
               </a>
-              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" className="contact-social-link" aria-label="Discord" id="contact-discord">
+              <a href="https://discord.gg/jcgPZtW9" target="_blank" rel="noopener noreferrer" className="contact-social-link" aria-label="Discord" id="contact-discord">
                 <FaDiscord />
               </a>
             </div>
@@ -168,7 +168,7 @@ const Contact = ({ data }) => {
                 id="contact-whatsapp-btn"
                 style={{ width: '100%', justifyContent: 'center' }}
               >
-                <FaWhatsapp style={{ fontSize: '1.15rem' }} /> Chat on WhatsApp (Hi)
+                <FaWhatsapp style={{ fontSize: '1.15rem' }} /> Chat on WhatsApp
               </a>
             </div>
             {status && (

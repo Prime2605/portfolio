@@ -164,7 +164,7 @@ INSERT INTO socials (platform, url, username, icon) VALUES
 ('GitHub', 'https://github.com/Prime2605', 'Prime2605', 'FaGithub'),
 ('LinkedIn', 'https://www.linkedin.com/in/prime-r-s-0b7585318', 'prime-r-s', 'FaLinkedinIn'),
 ('Instagram', 'https://www.instagram.com/prime_snkar', 'prime_snkar', 'FaInstagram'),
-('Discord', 'https://discord.com', 'rsprime265', 'FaDiscord');
+('Discord', 'https://discord.gg/jcgPZtW9', 'rsprime265', 'FaDiscord');
 
 -- ─── Enable Row Level Security ───
 ALTER TABLE profile ENABLE ROW LEVEL SECURITY;
