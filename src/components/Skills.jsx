@@ -1,28 +1,28 @@
 import React from 'react'
-import { FaCode, FaMicrochip, FaTools, FaDatabase, FaGithub } from 'react-icons/fa'
-import { SiPython, SiCplusplus, SiJavascript, SiReact, SiNodedotjs, SiFlask, SiArduino, SiLinux, SiVercel, SiFigma } from 'react-icons/si'
+import { FaCode, FaMicrochip, FaTools, FaDatabase, FaGithub, FaWaveSquare, FaLayerGroup } from 'react-icons/fa'
+import { SiPython, SiCplusplus, SiHtml5, SiCss, SiFlask, SiArduino, SiLinux, SiVercel } from 'react-icons/si'
 import { ScrollVelocityContainer, ScrollVelocityRow } from './ui/ScrollBasedVelocity'
 
 const skillCategories = [
   {
     icon: <FaCode />,
-    title: 'Programming Languages',
-    skills: ['Python', 'C++', 'JavaScript', 'Verilog', 'VHDL', 'HTML/CSS'],
+    title: 'Programming & HDL Languages',
+    skills: ['Verilog', 'Python', 'C++', 'C', 'HTML (Basics)', 'CSS (Basics)'],
   },
   {
-    icon: <FaDatabase />,
-    title: 'Frameworks & Libraries',
-    skills: ['React.js', 'Node.js', 'Express.js', 'Flask', 'Three.js', 'Supabase'],
+    icon: <FaLayerGroup />,
+    title: 'VLSI & ASIC EDA Tools',
+    skills: ['Icarus Verilog', 'GTKWave', 'OpenSTA', 'OpenROAD', 'Magic VLSI', 'VLayout', 'Yosys', 'Xilinx Vivado'],
   },
   {
     icon: <FaMicrochip />,
-    title: 'Hardware & Embedded',
-    skills: ['FPGA Design', 'Microcontrollers', 'Arduino', 'Sensor Modules', 'PCB Design', 'Digital Electronics'],
+    title: 'FPGA & Hardware Systems',
+    skills: ['FPGA (RTL · Simulation · Synthesis)', 'ASIC Design Flow (Learner)', 'Microcontrollers', 'Arduino', 'PCB Design', 'Digital Electronics'],
   },
   {
     icon: <FaTools />,
-    title: 'Tools & Platforms',
-    skills: ['Git & GitHub', 'VS Code', 'Xilinx Vivado', 'Vercel', 'Linux', 'Figma'],
+    title: 'Web (Beginner) & Dev Tools',
+    skills: ['Full-Stack Dev (Beginner)', 'Flask', 'Supabase', 'Git & GitHub', 'Linux', 'VS Code'],
   },
 ]
 
@@ -39,14 +39,14 @@ const Skills = ({ data }) => {
         <ScrollVelocityContainer className="skills-velocity-container" style={{ margin: '40px 0', position: 'relative' }}>
           <ScrollVelocityRow baseVelocity={3} direction={1}>
             {[
+              { name: 'Verilog', icon: <FaMicrochip /> },
               { name: 'Python', icon: <SiPython /> },
               { name: 'C++', icon: <SiCplusplus /> },
-              { name: 'JavaScript', icon: <SiJavascript /> },
-              { name: 'React.js', icon: <SiReact /> },
-              { name: 'Node.js', icon: <SiNodedotjs /> },
+              { name: 'HTML (Basics)', icon: <SiHtml5 /> },
+              { name: 'CSS (Basics)', icon: <SiCss /> },
               { name: 'Flask', icon: <SiFlask /> },
-              { name: 'Express.js', icon: <FaDatabase /> },
-              { name: 'Three.js', icon: <FaCode /> },
+              { name: 'Linux', icon: <SiLinux /> },
+              { name: 'Git & GitHub', icon: <FaGithub /> },
             ].map((skill, idx) => (
               <div key={idx} className="velocity-skill-badge">
                 <span className="velocity-skill-icon">{skill.icon}</span>
@@ -57,14 +57,16 @@ const Skills = ({ data }) => {
           
           <ScrollVelocityRow baseVelocity={3} direction={-1} style={{ marginTop: '24px' }}>
             {[
-              { name: 'FPGA Design', icon: <FaMicrochip /> },
-              { name: 'Microcontrollers', icon: <FaMicrochip /> },
+              { name: 'Icarus Verilog', icon: <FaCode /> },
+              { name: 'GTKWave', icon: <FaWaveSquare /> },
+              { name: 'OpenSTA', icon: <FaTools /> },
+              { name: 'OpenROAD', icon: <FaLayerGroup /> },
+              { name: 'Magic VLSI', icon: <FaMicrochip /> },
+              { name: 'VLayout', icon: <FaLayerGroup /> },
+              { name: 'FPGA (RTL · Sim · Synth)', icon: <FaMicrochip /> },
+              { name: 'ASIC Design (Learner)', icon: <FaDatabase /> },
               { name: 'Arduino', icon: <SiArduino /> },
-              { name: 'Linux', icon: <SiLinux /> },
               { name: 'Vercel', icon: <SiVercel /> },
-              { name: 'Figma', icon: <SiFigma /> },
-              { name: 'Git & GitHub', icon: <FaGithub /> },
-              { name: 'VS Code', icon: <FaTools /> },
             ].map((skill, idx) => (
               <div key={idx} className="velocity-skill-badge velocity-skill-badge-dark">
                 <span className="velocity-skill-icon">{skill.icon}</span>

@@ -104,8 +104,8 @@ CREATE TABLE IF NOT EXISTS messages (
 INSERT INTO profile (name, title, bio, email, secondary_email, phone, address, location, dob, blood_group, nationality, languages)
 VALUES (
   'Prime R S',
-  'Aspiring Researcher | ECE Student | Full Stack Developer',
-  'Passionate Electronics & Communication Engineering student at Government College of Engineering, Erode. Driven by a deep passion for research and innovation with expertise spanning both hardware (FPGA, microcontrollers, sensor modules) and software (React.js, Python, C++, Node.js). Demonstrated academic excellence with 94.8% in 10th grade and 93.17% in 12th grade. Beyond academics, passionate about leadership and taking initiative in team settings to inspire collaboration and achieve shared goals.',
+  'Aspiring Researcher | ECE Student | FPGA Engineer (RTL · Simulation · Synthesis) | ASIC Design Learner | Beginner Full-Stack Developer',
+  'Passionate Electronics & Communication Engineering student at Government College of Engineering, Erode. Focused on FPGA RTL coding, simulation & synthesis, ASIC design flow using open-source EDA tools (Icarus Verilog, GTKWave, OpenSTA, OpenROAD, Magic VLSI, VLayout), embedded systems, and beginner full-stack development with HTML & CSS basics. Demonstrated academic excellence with 94.8% in 10th grade and 93.17% in 12th grade. Beyond academics, passionate about leadership and taking initiative in team settings to inspire collaboration and achieve shared goals.',
   'rsprime265@gmail.com',
   'primesankar265@gmail.com',
   '+91 908099730',
@@ -121,41 +121,42 @@ VALUES (
 INSERT INTO projects (title, description, tags, github, emoji, display_order, featured) VALUES
 ('FPGA-based Trojan Recovery System', 'An advanced security system for real-time detection and recovery of hardware Trojans in FPGA-based systems. Implements embedded security protocols for robust protection against malicious modifications.', ARRAY['FPGA', 'Verilog', 'Security', 'Embedded Systems'], 'https://github.com/Prime2605/FPGA-based-Online-Real-Time-Trojan-Recovery-and-Embedded-Security-System', '🛡️', 1, true),
 ('Digital Image Forgery Detection', 'AI-powered forensic analysis system for detecting image forgeries and AI-generated images. Uses Error Level Analysis, noise variance analysis, and frequency domain techniques.', ARRAY['Python', 'Flask', 'AI/ML', 'Image Processing'], 'https://github.com/Prime2605', '🔍', 2, true),
-('TNPSC Study App', 'A comprehensive web application for Tamil Nadu Public Service Commission exam preparation with study materials, practice tests, and resource management.', ARRAY['React.js', 'Node.js', 'Database', 'Education'], 'https://github.com/Prime2605', '📚', 3, false),
-('Hall Allocation System', 'An intelligent hall allocation management system featuring a stunning 3D hero scene with React Three Fiber and interactive admin dashboard for efficient room management.', ARRAY['React.js', 'Three.js', 'Full Stack', 'Management'], 'https://github.com/Prime2605', '🏛️', 4, false),
+('TNPSC Study App', 'A comprehensive web application for Tamil Nadu Public Service Commission exam preparation with study materials, practice tests, and resource management.', ARRAY['Python', 'HTML (Basics)', 'CSS (Basics)', 'Database'], 'https://github.com/Prime2605', '📚', 3, false),
+('Hall Allocation System', 'An intelligent hall allocation management system with automated seating rules and an interactive admin dashboard for efficient room management.', ARRAY['Python', 'Flask', 'HTML (Basics)', 'CSS (Basics)'], 'https://github.com/Prime2605', '🏛️', 4, false),
 ('Li-Fi Communication System', 'Light Fidelity communication project using Arduino for data transmission through visible light. Demonstrates wireless communication through LED modulation.', ARRAY['Arduino', 'Embedded C', 'Li-Fi', 'IoT'], 'https://github.com/Prime2605', '💡', 5, false),
-('Portfolio Website', 'Personal portfolio built with React, Three.js, and Supabase featuring AOS animations, glassmorphism, and a dark royal theme with 3D interactive elements.', ARRAY['React.js', 'Three.js', 'Supabase', 'Vite'], 'https://github.com/Prime2605/portfolio', '🚀', 6, false);
+('Portfolio Website', 'Personal portfolio showcasing FPGA engineering, ASIC design learning, embedded systems, and beginner full-stack projects featuring Pure White & Black Neoglassmorphism.', ARRAY['VLSI', 'Supabase', 'HTML (Basics)', 'CSS (Basics)'], 'https://github.com/Prime2605/portfolio', '🚀', 6, false);
 
 -- ─── Skills ───
 INSERT INTO skills (name, category, proficiency) VALUES
-('Python', 'Programming Languages', 85),
-('C++', 'Programming Languages', 80),
-('JavaScript', 'Programming Languages', 85),
-('Verilog', 'Programming Languages', 75),
-('VHDL', 'Programming Languages', 70),
-('HTML/CSS', 'Programming Languages', 90),
-('React.js', 'Frameworks & Libraries', 85),
-('Node.js', 'Frameworks & Libraries', 80),
-('Express.js', 'Frameworks & Libraries', 80),
-('Flask', 'Frameworks & Libraries', 75),
-('Three.js', 'Frameworks & Libraries', 70),
-('Supabase', 'Frameworks & Libraries', 75),
-('FPGA Design', 'Hardware & Embedded', 80),
-('Microcontrollers', 'Hardware & Embedded', 85),
-('Arduino', 'Hardware & Embedded', 85),
-('Sensor Modules', 'Hardware & Embedded', 80),
-('PCB Design', 'Hardware & Embedded', 65),
-('Digital Electronics', 'Hardware & Embedded', 85),
-('Git & GitHub', 'Tools & Platforms', 85),
-('VS Code', 'Tools & Platforms', 90),
-('Xilinx Vivado', 'Tools & Platforms', 75),
-('Vercel', 'Tools & Platforms', 80),
-('Linux', 'Tools & Platforms', 75),
-('Figma', 'Tools & Platforms', 65);
+('Verilog', 'Programming Languages', 85),
+('Python', 'Programming Languages', 80),
+('C++', 'Programming Languages', 78),
+('C', 'Programming Languages', 80),
+('HTML (Basics)', 'Programming Languages', 60),
+('CSS (Basics)', 'Programming Languages', 60),
+('Icarus Verilog', 'VLSI & ASIC EDA Tools', 85),
+('GTKWave', 'VLSI & ASIC EDA Tools', 85),
+('Xilinx Vivado', 'VLSI & ASIC EDA Tools', 80),
+('OpenSTA', 'VLSI & ASIC EDA Tools', 72),
+('OpenROAD', 'VLSI & ASIC EDA Tools', 70),
+('Magic VLSI', 'VLSI & ASIC EDA Tools', 72),
+('VLayout', 'VLSI & ASIC EDA Tools', 70),
+('FPGA (RTL · Simulation · Synthesis)', 'Hardware & Domains', 85),
+('ASIC Design (Learner)', 'Hardware & Domains', 72),
+('Microcontrollers', 'Hardware & Domains', 85),
+('Arduino', 'Hardware & Domains', 85),
+('Sensor Modules', 'Hardware & Domains', 80),
+('Digital Electronics', 'Hardware & Domains', 85),
+('Full-Stack Dev (Beginner)', 'Software & Platforms', 55),
+('Flask', 'Software & Platforms', 65),
+('Supabase', 'Software & Platforms', 65),
+('Git & GitHub', 'Software & Platforms', 85),
+('Vercel', 'Software & Platforms', 75),
+('Linux', 'Software & Platforms', 78);
 
 -- ─── Education ───
 INSERT INTO education (title, institution, description, grade, start_year, end_year, duration) VALUES
-('Bachelor of Engineering — ECE', 'Government College of Engineering, Erode', 'Currently pursuing B.E. in Electronics and Communication Engineering with a focus on FPGA design, embedded systems, and full-stack development.', 'CGPA: 8.23', 2024, 2028, 'Sep 2024 – May 2028'),
+('Bachelor of Engineering — ECE', 'Government College of Engineering, Erode', 'Currently pursuing B.E. in Electronics and Communication Engineering with a focus on FPGA RTL coding, simulation & synthesis, ASIC design learning, embedded systems, and beginner full-stack development.', 'CGPA: 8.23', 2024, 2028, 'Sep 2024 – May 2028'),
 ('Higher Secondary — Bio Maths', 'Tagore Matric Higher Secondary School, Deviyakurichi', 'Completed higher secondary education with distinction in Bio Mathematics stream, demonstrating strong analytical and problem-solving capabilities.', '93.16%', 2022, 2024, 'Jul 2022 – May 2024'),
 ('SSLC (10th Grade)', 'Tagore Matric Higher Secondary School, Deviyakurichi', 'Achieved outstanding academic performance in secondary education, laying a strong foundation in science and mathematics.', '94.8%', 2020, 2022, 'Completed 2022');
 

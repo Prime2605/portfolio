@@ -8,7 +8,7 @@
 
 ### `module prime ();`
 
-**Aspiring Researcher · Electronics & Communication Engineering · Full-Stack AI & VLSI**
+**Aspiring Researcher · ECE · FPGA (RTL · Sim · Synth) · ASIC Design Learner · Beginner Full-Stack Dev**
 
 <p>
   <a href="https://portfolio-phi-puce-28.vercel.app/">
@@ -17,7 +17,7 @@
   <a href="https://github.com/Prime2605/portfolio/releases/tag/v2.0.0">
     <img src="https://img.shields.io/badge/RELEASE-v2.0.0-09090b?style=for-the-badge&logo=github&logoColor=white" alt="Release v2.0.0" />
   </a>
-  <img src="https://img.shields.io/badge/REACT-19-18181b?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/VLSI-FPGA_%C2%B7_ASIC-18181b?style=for-the-badge" alt="FPGA and ASIC VLSI" />
   <img src="https://img.shields.io/badge/VITE-8-27272a?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
   <img src="https://img.shields.io/badge/DESIGN-NEOGLASS_B%26W-eceff4?style=for-the-badge&labelColor=09090b" alt="Pure White & Black Neoglassmorphism" />
 </p>
@@ -43,7 +43,7 @@
 <br />
 
 > **Where Hardware Meets Software.**  
-> Engineered as an architectural **Pure White & Black Neomorphism + Glassmorphism** portfolio showcasing hardware security, RTL-to-GDSII VLSI design, tactical embedded telemetry, and full-stack AI applications — built with precision spacing, tactile depth, and instant shareability.
+> Engineered as an architectural **Pure White & Black Neomorphism + Glassmorphism** portfolio showcasing FPGA RTL coding, simulation & synthesis, RTL-to-GDSII ASIC design learning (Icarus Verilog, GTKWave, OpenSTA, OpenROAD, Magic VLSI, VLayout), tactical embedded telemetry, and beginner full-stack applications — built with precision spacing, tactile depth, and instant shareability.
 
 ---
 

@@ -66,15 +66,16 @@ const About = ({ data }) => {
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', fontWeight: '500', lineHeight: '1.8' }}>
               I'm an Electronics and Communication Engineering student at Government College of 
               Engineering, Erode, driven by an insatiable curiosity for research and innovation. 
-              My expertise spans across both the digital and physical worlds — from crafting 
-              elegant web applications with React.js and Node.js to designing complex hardware 
-              systems with FPGAs and microcontrollers.
+              My focus spans from FPGA RTL coding, simulation, and synthesis and learning the 
+              ASIC design flow with open-source EDA tools (Icarus Verilog, GTKWave, OpenSTA, 
+              OpenROAD, Magic VLSI, VLayout) to beginner-level full-stack development using 
+              Python, Flask, and HTML/CSS basics.
             </p>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', fontWeight: '400', lineHeight: '1.8' }}>
               With a stellar academic record of 94.8% in 10th grade and 93.17% in 12th grade, 
               I bring the same dedication to every project I undertake. I believe in the power 
-              of interdisciplinary thinking — where hardware meets software, and innovation 
-              meets execution.
+              of interdisciplinary thinking — where digital hardware meets software, and 
+              innovation meets execution.
             </p>
             
             <div className="about-info-grid">
@@ -82,7 +83,7 @@ const About = ({ data }) => {
                 { label: 'Degree', value: 'B.E. in ECE', icon: <FaGraduationCap /> },
                 { label: 'Born', value: '26 May 2007', icon: <FaCalendar /> },
                 { label: 'Email', value: 'rsprime265@gmail.com', icon: <FaEnvelope /> },
-                { label: 'Hardware', value: 'FPGA, Embedded', icon: <FaMicrochip /> }
+                { label: 'Hardware', value: 'FPGA (RTL·Sim·Synth), ASIC', icon: <FaMicrochip /> }
               ].map((info, i) => (
                 <div 
                   key={i} 

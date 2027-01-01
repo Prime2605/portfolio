@@ -6,7 +6,7 @@ const educationData = [
     date: 'Sep 2024 – May 2028',
     title: 'Bachelor of Engineering — ECE',
     institution: 'Government College of Engineering, Erode',
-    description: 'Currently pursuing B.E. in Electronics and Communication Engineering with a focus on FPGA design, embedded systems, and full-stack development.',
+    description: 'Currently pursuing B.E. in Electronics and Communication Engineering with a focus on FPGA RTL coding, simulation & synthesis, ASIC design learning, embedded systems, and beginner full-stack development.',
     grade: 'CGPA: 8.23',
   },
   {

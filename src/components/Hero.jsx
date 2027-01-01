@@ -26,11 +26,11 @@ const Hero = ({ data }) => {
                   2000,
                   'ECE Student',
                   2000,
-                  'Full Stack Developer',
+                  'FPGA Engineer (RTL · Simulation · Synthesis)',
                   2000,
-                  'Hardware Enthusiast',
+                  'ASIC Design Learner',
                   2000,
-                  'FPGA Developer',
+                  'Beginner Full-Stack Developer',
                   2000,
                 ]}
                 wrapper="span"
@@ -40,9 +40,9 @@ const Hero = ({ data }) => {
               />
             </div>
             <p className="hero-description" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600">
-              Passionate Electronics & Communication Engineering student with a dual focus on 
-              hardware innovation and software development. Building the future one circuit 
-              and one line of code at a time.
+              Passionate Electronics &amp; Communication Engineering student focused on FPGA RTL
+              coding, simulation, and synthesis, ASIC design learning, and beginner-level
+              full-stack development.
             </p>
             <div className="hero-buttons" style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }} data-aos="fade-up" data-aos-duration="1500" data-aos-delay="800">
               <InteractiveHoverButton as="a" href="#contact" id="hero-contact-btn">
